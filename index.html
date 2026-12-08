@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Batistuta Salgados Gourmet</title>
+<meta name="claude:search" content="Site com fotos dos salgados da Batistuta Salgados Gourmet, com tabela de combos de 25 a 100 salgados fritos ou assados, cardápio por unidade, bandejas de congelados e um pedido passo a passo em letras grandes: escolher, conferir, marcar dia e horário e enviar pelo WhatsApp. Visual branco e limpo com detalhes em dourado, verde e vermelho. Site de salgaderia, delivery de salgados e encomenda para festa.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: direto, caseiro, paciente com quem tem pouca prática no celular.
+   IDEA: balcão de salgaderia: a atendente pergunta uma coisa de cada vez.
+   PICTURE: fotos reais dos salgados no prato branco; o pedido é um passo a passo grande.
+   COLOUR+TYPE: branco, preto, dourado da marca, verde e vermelho italianos; Archivo, letra grande.
+   LAYOUT: hero, combos, cardápio, congelados, como funciona; pedido em janela de 4 passos. */
+:root{color-scheme:light;--bg:#fff;--ink:#141414;--mut:#555;--line:#e6e6e6;--gold:#c9a24a;--gold-d:#7d5f17;--green:#1f8a3c;--red:#d3262e;--dark:#141414;--soft:#f5f5f3}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;font-weight:900}
+h2{font-size:clamp(32px,4.6vw,44px)}
+.band{padding:clamp(48px,7vw,88px) max(5vw,18px)}.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:14px;border:0;font:800 17px Archivo,sans-serif;text-decoration:none;cursor:pointer;background:var(--ink);color:#fff}
+.btn.wa{background:var(--green)}.btn.gold{background:var(--gold);color:var(--ink)}.btn.line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn:disabled,.btn[aria-disabled=true]{opacity:.35;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.kick{color:var(--gold-d);font-weight:800;margin:0 0 8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px);background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:baseline;gap:8px;text-decoration:none;color:var(--ink)}
+.logo b{font-weight:900;font-size:24px;letter-spacing:-.5px}.logo i{width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block}.logo span{font-size:13px;color:var(--mut)}
+nav{display:flex;gap:24px;margin-left:auto;font-weight:600;font-size:16px}nav a{text-decoration:none;color:var(--ink)}nav a:hover{color:var(--gold-d)}
+.order{min-height:48px;padding:0 10px 0 18px;border-radius:12px;border:0;background:var(--ink);color:#fff;font:800 16px Archivo,sans-serif;display:flex;align-items:center;gap:10px;cursor:pointer}
+.order span{background:var(--red);color:#fff;border-radius:8px;min-width:28px;height:28px;display:grid;place-items:center;font-size:14px}
+@media(max-width:860px){nav{display:none}.order{margin-left:auto}.logo span{display:none}}
+</style>
+<header>
+  <a class="logo" href="#topo"><b>batistuta</b><i></i><span>salgados gourmet</span></a>
+  <nav><a href="#combos">Combos</a><a href="#cardapio">Cardápio</a><a href="#congelados">Congelados</a><a href="#como">Como funciona</a></nav>
+  <button class="order" data-open="start" type="button">Fazer pedido <span id="count">0</span></button>
+</header>
+
+<style>
+.hero{display:flex;flex-wrap:wrap;gap:clamp(28px,5vw,56px);align-items:center}
+.hero>div:first-child{flex:1 1 480px}
+.hero h1{font-size:clamp(40px,6vw,62px);letter-spacing:-.04em}
+.rule{width:96px;height:6px;background:var(--gold);margin:24px 0}
+.hero p{margin:0 0 28px;color:var(--mut);font-size:19px;max-width:52ch}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:30px;font-size:15px;color:var(--mut)}.stats b{display:block;font-size:28px;color:var(--ink);font-weight:900}
+.tiles{flex:1 1 340px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:520px}
+.tile{position:relative;margin:0;aspect-ratio:1/1;border-radius:22px;overflow:hidden;background:var(--soft)}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile figcaption{position:absolute;left:12px;bottom:12px;background:#fff;color:var(--ink);font-weight:800;font-size:15px;padding:6px 12px;border-radius:999px}
+.tile:nth-child(2) figcaption{background:var(--green);color:#fff}.tile:nth-child(3) figcaption{background:var(--red);color:#fff}
+</style>
+<section class="band" id="topo">
+ <div class="wrap hero">
+  <div>
+   <h1>Você escolhe os sabores. A gente frita, assa e entrega.</h1>
+   <div class="rule"></div>
+   <p>Salgados artesanais, feitos à mão e sob demanda, com os melhores ingredientes. Monte seu pedido aqui e ele chega pronto no nosso WhatsApp. Para garantir disponibilidade de sabores, faça o pedido com antecedência.</p>
+   <div class="ctas"><button class="btn" data-open="start" type="button">Fazer meu pedido</button><a class="btn wa" id="heroWa" href="#" target="_blank" rel="noopener">Chamar no WhatsApp</a></div>
+   <div class="stats"><div><b>12</b>sabores</div><div><b>24 h</b>de antecedência</div></div>
+  </div>
+  <div class="tiles">
+   <figure class="tile"><img src="img/coxinha.jpg" alt="Coxinhas de frango em prato branco com molhos" width="720" height="720"><figcaption>Coxinha</figcaption></figure>
+   <figure class="tile"><img src="img/empada.jpg" alt="Empadas douradas, uma aberta mostrando o recheio" width="720" height="720"><figcaption>Empada</figcaption></figure>
+   <figure class="tile"><img src="img/kibe.jpg" alt="Kibes fritos com limão e molhos" width="720" height="720"><figcaption>Kibe</figcaption></figure>
+   <figure class="tile"><img src="img/mix.jpg" alt="Prato com salgados variados" width="720" height="720"><figcaption>Sortidos</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<style>
+.dark{background:var(--dark);color:#fff}
+.ctab{width:100%;border-collapse:collapse;font-size:18px;margin:26px 0}
+.ctab th{font-size:15px;color:#c9c9c9;font-weight:600;text-align:right;padding:8px 0}.ctab th:first-child{text-align:left}
+.ctab td{padding:14px 0;border-top:1px solid #333;text-align:right;white-space:nowrap}.ctab td:first-child{text-align:left;font-weight:800}
+.ctab tr:last-child td{color:var(--gold)}
+.cgrid{display:flex;flex-wrap:wrap;gap:40px;align-items:center}.cgrid>div{flex:1 1 380px}
+.cgrid p{color:#c9c9c9;font-size:18px}
+</style>
+<section class="band dark" id="combos">
+ <div class="wrap cgrid">
+  <div>
+   <p class="kick" style="color:var(--gold)">Combos</p>
+   <h2>Quanto maior o combo, maior o desconto.</h2>
+   <p>Você escolhe o tamanho, se quer fritos ou assados, e quantos de cada sabor. A gente monta a bandeja.</p>
+   <button class="btn gold" data-open="combo" type="button">Montar meu combo</button>
+  </div>
+  <div>
+   <table class="ctab"><thead><tr><th>Combo</th><th>Fritos</th><th>Assados</th></tr></thead><tbody id="ctab"></tbody></table>
+  </div>
+ </div>
+</section>
+
+<style>
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-bottom:26px}
+.strip figure{flex:0 0 clamp(150px,18vw,200px);margin:0;scroll-snap-align:start}
+.strip img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:16px;display:block}
+.strip figcaption{font-weight:700;font-size:15px;margin-top:6px}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row>span:first-child{flex:1;font-weight:600}.row small{display:block;font-weight:400;color:var(--mut);font-size:14px}
+.row .pr{font-weight:800;white-space:nowrap}
+.pick{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--ink);color:#fff;font:800 15px Archivo,sans-serif;cursor:pointer}
+.cong{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:26px}
+.cong img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;display:block}
+@media(max-width:760px){.list{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="cardapio">
+ <div class="wrap">
+  <p class="kick">Salgados por unidade</p>
+  <h2 style="margin-bottom:22px">Cardápio avulso</h2>
+  <div class="strip" aria-label="Fotos dos salgados">
+   <figure><img src="img/coxinha.jpg" alt="Coxinhas" loading="lazy"><figcaption>Coxinha</figcaption></figure>
+   <figure><img src="img/bolinha.jpg" alt="Bolinhas de queijo, uma aberta" loading="lazy"><figcaption>Bolinha de queijo</figcaption></figure>
+   <figure><img src="img/risole.jpg" alt="Risoles" loading="lazy"><figcaption>Risole</figcaption></figure>
+   <figure><img src="img/kibe.jpg" alt="Kibes" loading="lazy"><figcaption>Kibe</figcaption></figure>
+   <figure><img src="img/empada.jpg" alt="Empadas" loading="lazy"><figcaption>Empada</figcaption></figure>
+   <figure><img src="img/croquete.jpg" alt="Croquetes" loading="lazy"><figcaption>Croquete</figcaption></figure>
+  </div>
+  <div class="list" id="ulist"></div>
+ </div>
+</section>
+
+<section class="band" id="congelados" style="background:var(--soft)">
+ <div class="wrap">
+  <p class="kick">Para fritar ou assar em casa</p>
+  <h2 style="margin-bottom:22px">Bandejas de congelados</h2>
+  <div class="cong"><img src="img/cong-coxinha.jpg" alt="Bandeja de coxinhas congeladas prontas para fritar" loading="lazy"><img src="img/cong-risole.jpg" alt="Bandeja de risoles congelados prontos para fritar" loading="lazy"></div>
+  <div class="list" id="flist"></div>
+ </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:28px}
+.steps div{padding:24px;border-radius:20px;border:1px solid var(--line)}
+.steps b{display:block;font-size:20px;font-weight:900;margin-bottom:6px}
+.steps p{margin:0;color:var(--mut);font-size:16px}
+.steps i{display:inline-block;width:36px;height:6px;border-radius:9px;margin-bottom:14px}
+.pay{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.pay span{padding:8px 14px;border-radius:999px;background:var(--soft);font-weight:600;font-size:15px}
+footer{background:var(--dark);color:#c9c9c9;padding:36px max(5vw,18px) 110px;display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center;font-size:15px}
+footer .logo{color:#fff}
+.soc{display:flex;gap:10px}.soc a{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:#262626;color:#fff}
+.soc svg{width:22px;height:22px}
+</style>
+<section class="band" id="como">
+ <div class="wrap">
+  <h2>Como funciona</h2>
+  <div class="steps">
+   <div><i style="background:var(--gold)"></i><b>Feito sob demanda</b><p>Nossos salgados são artesanais e produzidos conforme os pedidos, para chegar sempre fresquinhos.</p></div>
+   <div><i style="background:var(--green)"></i><b>Peça com 24 h</b><p>Encomendando com 24 horas de antecedência, todos os sabores estão garantidos.</p></div>
+   <div><i style="background:var(--red)"></i><b>Pedido para agora</b><p>Também atendemos na hora, mas alguns sabores podem não estar disponíveis naquele momento.</p></div>
+   <div><i style="background:var(--ink)"></i><b>Entrega em casa</b><p>Entregamos no seu endereço. A taxa é combinada pelo WhatsApp, conforme o bairro.</p></div>
+  </div>
+  <div class="pay"><span>Pix</span><span>Mastercard</span><span>Visa</span><span>Elo</span></div>
+ </div>
+</section>
+<footer>
+  <a class="logo" href="#topo"><b>batistuta</b><i></i><span style="color:#9a9a9a">salgados gourmet</span></a>
+  <span>Pix e cartões · Entrega em domicílio (sujeita a taxa)</span>
+  <div class="soc">
+   <a id="footWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.6 19z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z" fill="currentColor" stroke="none"/></svg></a>
+   <a href="https://www.instagram.com/batistutasalgados/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+   <a href="https://www.facebook.com/batistutasalgados/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/></svg></a>
+  </div>
+</footer>
+
+<style>
+.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:25;display:none;align-items:center;gap:12px;padding:10px 10px 10px 18px;border-radius:16px;background:var(--ink);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:620px;margin:0 auto}
+.bar.on{display:flex}.bar span{flex:1;font-size:16px}.bar b{font-size:19px}
+.bar .btn{min-height:50px;background:var(--green)}
+/* janela do pedido */
+.wz{position:fixed;inset:0;z-index:40;display:none;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:16px}
+.wz.on{display:flex}
+.box{background:#fff;width:min(720px,100%);max-height:calc(100dvh - 32px);border-radius:22px;display:flex;flex-direction:column;overflow:hidden;font-size:18px}
+@media(max-width:600px){.wz{padding:0}.box{max-height:100dvh;height:100dvh;border-radius:0}}
+.wh{padding:16px 20px 12px;border-bottom:1px solid var(--line)}
+.wtop{display:flex;align-items:center;gap:12px}.wtop small{flex:1;color:var(--mut);font-size:15px;font-weight:600}
+.x{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:26px;cursor:pointer;color:var(--ink)}
+.prog{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.prog div{font-size:13px;font-weight:700;color:#9a9a9a}.prog div::before{content:"";display:block;height:6px;border-radius:9px;background:var(--line);margin-bottom:6px}
+.prog .done,.prog .cur{color:var(--ink)}.prog .done::before{background:var(--green)}.prog .cur::before{background:var(--gold)}
+.wb{flex:1;overflow:auto;padding:20px}
+.wb h3{font-size:clamp(26px,5vw,32px);margin-bottom:6px}.wb .sub{color:var(--mut);margin:0 0 18px}
+.wf{display:flex;gap:10px;padding:14px 20px;border-top:1px solid var(--line);background:#fff}
+.wf .btn{flex:1;padding:0 16px;white-space:nowrap}.wf .back{flex:0 0 auto}
+.cards{display:grid;gap:12px}
+.card{display:flex;align-items:center;gap:16px;width:100%;padding:14px;border-radius:18px;border:2px solid var(--line);background:#fff;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.card:hover{border-color:var(--gold)}
+.card img{width:92px;height:92px;border-radius:14px;object-fit:cover;flex:none}
+.card b{display:block;font-size:21px}.card small{display:block;color:var(--mut);font-size:16px;line-height:1.35}
+.card .tag{display:inline-block;margin-top:6px;background:var(--green);color:#fff;font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px}
+.card .arr{margin-left:auto;font-size:28px;color:#b5b5b5}
+.big{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px}
+.big .card{flex-direction:column;align-items:flex-start;gap:4px;padding:18px}
+.big .card b{font-size:26px}
+.mini-sum{margin-top:18px;padding:14px 16px;border-radius:14px;background:var(--soft);font-size:16px}
+.fl{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.fl>span{flex:1;font-weight:600}
+@media(max-width:560px){.fl{flex-wrap:wrap;justify-content:flex-end;row-gap:8px}.fl>span:first-child{flex:1 1 100%}.fl>span:first-child+button{margin-left:auto}}
+.q{width:48px;height:48px;border-radius:12px;border:2px solid var(--line);background:#fff;font:800 22px Archivo,sans-serif;cursor:pointer;color:var(--ink);flex:none}
+.q.p{background:var(--ink);border-color:var(--ink);color:#fff}
+.q:disabled{opacity:.3;cursor:default}
+.num{width:64px;height:48px;padding:0 4px;text-align:center;border-radius:12px;border:2px solid var(--line);font:800 19px Archivo,sans-serif;-moz-appearance:textfield;flex:none}
+.num::-webkit-inner-spin-button,.num::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.trash{width:48px;height:48px;border-radius:12px;border:0;background:#fdecec;color:var(--red);display:grid;place-items:center;cursor:pointer;flex:none}
+.trash[hidden],.tsp[hidden]{display:none}.fl>.tsp,.tsp{width:48px;flex:0 0 48px}
+.meter{position:sticky;top:-20px;z-index:2;background:#fff;padding:6px 0 12px;margin:-6px 0 6px}
+.meter .track{height:12px;background:var(--line);border-radius:99px;overflow:hidden}.meter .track div{height:100%;width:0;background:var(--gold);transition:width .25s}
+.meter p{margin:8px 0 0;font-weight:800;font-size:19px}.meter p span{color:var(--mut);font-weight:600;font-size:16px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tl{min-height:48px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:#fff;font:700 16px Archivo,sans-serif;cursor:pointer;color:var(--ink)}
+.tl.red{color:var(--red)}
+.li{padding:14px 0;border-bottom:1px solid var(--line)}
+.li .t{display:flex;gap:10px;align-items:baseline}.li .t b{flex:1}.li .t span{font-weight:800;white-space:nowrap}
+.li small{display:block;color:var(--mut);font-size:15px;margin:2px 0 8px}
+.li .c{display:flex;gap:8px;align-items:center}
+.empty{color:var(--mut);text-align:center;padding:24px 0}
+.total{display:flex;justify-content:space-between;font-weight:900;font-size:24px;padding:16px 0 4px}
+.tip{margin-top:14px;padding:14px 16px;border-radius:14px;background:#fdf3dc;color:#5c4510;font-size:16px}
+.tip button{margin-top:8px}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.mode button{min-height:58px;border-radius:14px;border:2px solid var(--line);background:#fff;font:800 18px Archivo,sans-serif;cursor:pointer;color:var(--ink)}
+.mode button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.lbl{font-size:17px;font-weight:800;margin:18px 0 8px}
+.cal{border:2px solid var(--line);border-radius:16px;padding:10px}
+.calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.calh b{text-transform:capitalize;font-size:19px}
+.cn{width:48px;height:48px;border-radius:12px;border:0;background:var(--soft);font-size:26px;cursor:pointer}.cn:disabled{opacity:.3;cursor:default}
+.calw,.cald{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.calw span{font-size:14px;color:var(--mut);font-weight:700;padding:4px 0}
+.cald button{height:48px;border-radius:12px;border:0;background:none;font:700 18px Archivo,sans-serif;cursor:pointer;color:var(--ink)}
+.cald button:hover:not(:disabled){background:var(--soft)}
+.cald button:disabled{color:#c4c4c4;cursor:default}
+.cald button.today{box-shadow:inset 0 0 0 2px var(--gold)}
+.cald button[aria-pressed=true]{background:var(--ink);color:#fff}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.slots button{min-height:50px;border-radius:12px;border:2px solid var(--line);background:#fff;font:800 17px Archivo,sans-serif;cursor:pointer;color:var(--ink)}
+.slots button:disabled{color:#c4c4c4;cursor:default;background:var(--soft);border-color:var(--soft)}
+.slots button[aria-pressed=true]{background:var(--gold);border-color:var(--gold)}
+.slots p{grid-column:1/-1;margin:0;color:var(--mut)}
+@media(max-width:420px){.slots{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.warn{margin-top:12px;padding:12px 14px;border-radius:12px;background:#fdf3dc;color:#5c4510;font-size:16px;display:none}.warn.on{display:block}
+label{display:block;font-size:17px;font-weight:800;margin:16px 0 6px}
+input.f,textarea.f{width:100%;font:18px Archivo,sans-serif;padding:14px 16px;border-radius:12px;border:2px solid #d6d6d6;background:#fff;color:var(--ink)}
+.geomsg{font-size:15px;color:var(--mut);margin-top:6px}
+.map{margin-top:12px}.map iframe{width:100%;height:240px;border:0;border-radius:14px;background:var(--soft);display:block}.map p{font-size:15px;color:var(--mut);margin:8px 0 0}.map a{color:var(--gold-d);font-weight:700}
+.recap{margin-top:20px;padding:16px;border-radius:14px;background:var(--soft);font-size:16px;white-space:pre-line}
+.done{text-align:center}.done h3{margin:6px 0 14px}
+.ok{width:84px;height:84px;border-radius:50%;background:var(--green);display:grid;place-items:center;margin:6px auto 14px}
+.code{margin:0;font-size:18px;color:var(--mut)}.code b{display:block;font-size:30px;color:var(--ink);letter-spacing:.04em}
+.how{text-align:left;margin:0 auto;padding-left:24px;max-width:520px}.how li{margin:0 0 10px}
+.done .recap{text-align:left}
+.dbtn{display:grid;gap:10px;margin-top:18px}
+.err{color:var(--red);font-weight:700;font-size:16px;min-height:22px;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:100px;transform:translate(-50%,200px);background:var(--green);color:#fff;padding:14px 22px;border-radius:14px;font-weight:800;z-index:60;transition:transform .3s;font-size:17px}
+.toast.show{transform:translate(-50%,0)}
+</style>
+<div class="bar" id="bar"><span><b id="barN">0 itens</b> · <span id="barT">R$ 0,00</span></span><button class="btn" data-open="review" type="button">Ver meu pedido</button></div>
+
+<div class="wz" id="wz" role="dialog" aria-modal="true" aria-labelledby="wTitle">
+ <div class="box">
+  <div class="wh">
+   <div class="wtop"><small id="wStep">Passo 1 de 4</small><button class="x" id="wClose" type="button" aria-label="Fechar">×</button></div>
+   <div class="prog" id="prog"><div>Escolher</div><div>Conferir</div><div>Quando</div><div>Seus dados</div></div>
+  </div>
+  <div class="wb" id="wb">
+   <!-- passo 1: menu -->
+   <div data-v="menu">
+    <h3 id="wTitle">O que você vai querer?</h3>
+    <p class="sub">Toque em uma opção. Depois você pode voltar e escolher mais coisas.</p>
+    <div class="cards">
+     <button class="card" data-go="combo" type="button"><img src="img/mix.jpg" alt=""><span><b>Combo</b><small>De 25 a 100 salgados. Você escolhe os sabores.</small><span class="tag">Mais econômico</span></span><span class="arr" aria-hidden="true">›</span></button>
+     <button class="card" data-go="u" type="button"><img src="img/coxinha.jpg" alt=""><span><b>Salgados avulsos</b><small>Escolha quantos quiser de cada sabor, por unidade.</small></span><span class="arr" aria-hidden="true">›</span></button>
+     <button class="card" data-go="f" type="button"><img src="img/cong-coxinha.jpg" alt=""><span><b>Congelados</b><small>Bandejas para fritar ou assar em casa.</small></span><span class="arr" aria-hidden="true">›</span></button>
+    </div>
+    <div class="mini-sum" id="menuSum" hidden></div>
+   </div>
+   <!-- combo: tamanho -->
+   <div data-v="csize" hidden>
+    <h3>Qual o tamanho do combo?</h3>
+    <p class="sub">Quanto maior, mais barato sai cada salgado.</p>
+    <div class="big" id="sizes"></div>
+   </div>
+   <!-- combo: tipo -->
+   <div data-v="ctype" hidden>
+    <h3 id="ctTitle">Fritos ou assados?</h3>
+    <p class="sub">Cada combo é de um tipo só. Se quiser os dois, faça um combo de cada.</p>
+    <div class="big" id="types"></div>
+   </div>
+   <!-- combo: sabores -->
+   <div data-v="cflav" hidden>
+    <h3 id="cfTitle">Escolha os sabores</h3>
+    <div class="meter"><div class="track"><div id="cbar"></div></div><p id="cdone"></p></div>
+    <div id="cflav"></div>
+    <div class="tools"><button class="tl" id="split" type="button">Dividir igualmente</button><button class="tl red" id="cclear" type="button">Começar de novo</button></div>
+   </div>
+   <!-- avulsos / congelados -->
+   <div data-v="u" hidden><h3>Salgados avulsos</h3><p class="sub">Use + e − ou digite a quantidade.</p><div id="wu"></div></div>
+   <div data-v="f" hidden><h3>Congelados</h3><p class="sub">Use + e − ou digite quantas bandejas.</p><div id="wf"></div></div>
+   <!-- passo 2 -->
+   <div data-v="review" hidden>
+    <h3>Confira seu pedido</h3>
+    <p class="sub">Você pode mudar as quantidades ou tirar algum item.</p>
+    <div id="lines"></div>
+    <div id="tip"></div>
+    <button class="tl" data-go="menu" type="button" style="margin-top:14px">+ Adicionar mais coisas</button>
+   </div>
+   <!-- passo 3 -->
+   <div data-v="when" hidden>
+    <h3>Quando você quer?</h3>
+    <div class="mode"><button type="button" id="mDel" aria-pressed="true">Entrega</button><button type="button" id="mPick" aria-pressed="false">Vou retirar</button></div>
+    <div class="lbl" id="whenLbl">Escolha o dia</div>
+    <div class="cal" role="group" aria-labelledby="whenLbl">
+     <div class="calh"><button type="button" class="cn" id="calPrev" aria-label="Mês anterior">‹</button><b id="calTitle"></b><button type="button" class="cn" id="calNext" aria-label="Próximo mês">›</button></div>
+     <div class="calw"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>
+     <div class="cald" id="calDays"></div>
+    </div>
+    <div class="lbl" id="slotLbl">Escolha o horário</div>
+    <div class="slots" id="slots" role="group" aria-labelledby="slotLbl"></div>
+    <div class="warn" id="warn"></div>
+   </div>
+   <!-- passo 4 -->
+   <div data-v="data" hidden>
+    <h3>Seus dados</h3>
+    <label for="fName">Seu nome</label><input class="f" id="fName" autocomplete="name">
+    <div id="addrBox"><label for="fAddr">Endereço de entrega</label><input class="f" id="fAddr" autocomplete="street-address" placeholder="Rua, número, bairro e cidade">
+     <button class="tl" id="geo" type="button" style="margin-top:10px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>Usar minha localização atual</button>
+     <div class="geomsg" id="geoMsg"></div>
+     <div class="map" id="mapBox" hidden><iframe id="map" title="Mapa do endereço de entrega" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <p>Confira se o ponto no mapa está certo. Se não estiver, ajuste o endereço. <a id="mapLink" href="#" target="_blank" rel="noopener">Abrir no Google Maps</a></p></div>
+    </div>
+    <label for="fNote">Observação (se quiser)</label><textarea class="f" id="fNote" rows="2"></textarea>
+    <div class="recap" id="recap"></div>
+   </div>
+   <!-- confirmação -->
+   <div data-v="done" hidden class="done">
+    <div class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <p class="code">Pedido <b id="dCode"></b></p>
+    <h3>Falta só um toque!</h3>
+    <ol class="how">
+     <li>O WhatsApp abriu com o seu pedido já escrito.</li>
+     <li>Toque no botão <b>enviar</b> (a setinha verde) para mandar para a Batistuta.</li>
+     <li>A gente confirma o pedido e avisa por lá quando estiver pronto ou saindo para entrega.</li>
+    </ol>
+    <div class="recap" id="dRecap"></div>
+    <div class="dbtn"><a class="btn wa" id="dWa" href="#" target="_blank" rel="noopener">O WhatsApp não abriu? Toque aqui</a><button class="btn line" id="dNew" type="button">Fazer outro pedido</button><button class="btn line" id="dClose" type="button">Fechar</button></div>
+    <p class="sub" style="margin-top:14px;font-size:15px">Guarde o número do pedido. Se precisar falar com a gente, é só informar esse número.</p>
+   </div>
+   <div class="err" id="err"></div>
+  </div>
+  <div class="wf"><button class="btn line back" id="wBack" type="button">‹ Voltar</button><button class="btn" id="wNext" type="button">Continuar</button><a class="btn wa" id="send" href="#" target="_blank" rel="noopener" hidden>Enviar pelo WhatsApp</a></div>
+ </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const WA='5514997955550';
+const units=[
+ {id:'bq',n:'Bolinha de queijo',p:1.6,t:'frito'},{id:'cf',n:'Coxinha de frango',p:1.6,t:'frito'},
+ {id:'kb',n:'Kibe',p:1.6,t:'frito'},{id:'rpq',n:'Risole de presunto e queijo',p:1.6,t:'frito'},
+ {id:'rm',n:'Risole de milho',p:1.6,t:'frito'},{id:'rp',n:'Risole de palmito',p:1.6,t:'frito'},
+ {id:'ef',n:'Empada de frango',p:1.8,t:'assado'},{id:'ep',n:'Empada de palmito',p:1.8,t:'assado'},
+ {id:'ec',n:'Esfirra de carne',p:1.8,t:'assado'},{id:'efr',n:'Esfirra de frango',p:1.8,t:'assado'},
+ {id:'enc',n:'Enroladinho de calabresa',p:1.8,t:'assado'},{id:'enpq',n:'Enroladinho de presunto e queijo',p:1.8,t:'assado'}];
+const frozen=[
+ {id:'zbq',n:'Bolinha de queijo',u:15,p:25.5},{id:'zcc',n:'Coxinha de carne',u:15,p:25.5},{id:'zcf',n:'Coxinha de frango',u:15,p:25.5},
+ {id:'zkc',n:'Croquete de carne',u:12,p:20.3},{id:'zkf',n:'Croquete de frango',u:12,p:20.3},{id:'zef',n:'Empada de frango',u:12,p:20.3},
+ {id:'zep',n:'Empada de palmito',u:12,p:20.3},{id:'zec',n:'Esfirra de carne',u:9,p:15.2},{id:'zenc',n:'Enroladinho de calabresa',u:10,p:16.9},
+ {id:'zenpq',n:'Enroladinho de presunto e queijo',u:10,p:16.9},{id:'zkb',n:'Kibe',u:12,p:20.3},{id:'zrpq',n:'Risole de presunto e queijo',u:12,p:20.3},
+ {id:'zrm',n:'Risole de milho',u:12,p:20.3},{id:'zrp',n:'Risole de palmito',u:12,p:20.3}];
+const combos={frito:{25:34.99,50:66.99,60:78.99,80:103.99,100:125.99},assado:{25:39.99,50:76.99,60:90.99,80:117.99,100:144.99}};
+const SIZES=[25,50,60,80,100];
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const $=id=>document.getElementById(id);
+const byU=Object.fromEntries(units.map(u=>[u.id,u])), byF=Object.fromEntries(frozen.map(f=>[f.id,f]));
+const TR='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
+const num=v=>{const n=parseInt(v,10);return Number.isFinite(n)&&n>0?n:0};
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2000)}
+
+// ---- pedido (carrinho)
+let cart=[];
+try{const s=JSON.parse(localStorage.getItem('batistuta-cart')||'[]');if(Array.isArray(s))cart=s.filter(l=>l&&l.k&&l.qty>0&&(l.kind==='c'?combos[l.type]&&combos[l.type][l.size]&&l.mix:l.kind==='u'?byU[l.id]:byF[l.id]))}catch(e){}
+const save=()=>{try{localStorage.setItem('batistuta-cart',JSON.stringify(cart))}catch(e){}};
+const linePrice=l=>l.kind==='u'?byU[l.id].p:l.kind==='f'?byF[l.id].p:combos[l.type][l.size];
+const lineName=l=>l.kind==='u'?byU[l.id].n:l.kind==='f'?`Bandeja de ${byF[l.id].n} (${byF[l.id].u} un.)`:`Combo ${l.size} ${l.type==='frito'?'fritos':'assados'}`;
+const lineDetail=l=>l.kind==='c'?Object.entries(l.mix).map(([id,q])=>`${q} ${byU[id].n}`).join(', '):l.kind==='u'?brl(byU[l.id].p)+' cada':brl(byF[l.id].p)+' cada bandeja';
+const qtyOf=(kind,id)=>(cart.find(l=>l.k===kind+':'+id)||{}).qty||0;
+const total=()=>cart.reduce((a,l)=>a+l.qty*linePrice(l),0);
+const count=()=>cart.reduce((a,l)=>a+l.qty,0);
+function setQty(kind,id,q){
+ const k=kind+':'+id;let l=cart.find(x=>x.k===k);
+ q=Math.max(0,Math.min(999,q));
+ if(!q){cart=cart.filter(x=>x!==l)}else{if(!l){l={k,kind,id,qty:0};cart.push(l)}l.qty=q}
+ changed();
+}
+function changed(){
+ save();const n=count();
+ $('count').textContent=n;$('barN').textContent=n+(n===1?' item':' itens');$('barT').textContent=brl(total());
+ $('bar').classList.toggle('on',n>0&&!$('wz').classList.contains('on'));
+ if(view==='u')rows('u');if(view==='f')rows('f');if(view==='review')review();if(view==='menu')menuSum();
+ foot();
+}
+
+// ---- página: tabela de combos e listas
+$('ctab').innerHTML=SIZES.map(s=>`<tr><td>${s} salgados</td><td>${brl(combos.frito[s])}</td><td>${brl(combos.assado[s])}</td></tr>`).join('');
+$('ulist').innerHTML=units.map(u=>`<div class="row"><span>${u.n}<small>${u.t==='frito'?'Frito':'Assado'}</small></span><span class="pr">${brl(u.p)}</span><button class="pick" type="button" data-pick="u:${u.id}" aria-label="Pedir ${u.n}">Pedir</button></div>`).join('');
+$('flist').innerHTML=frozen.map(f=>`<div class="row"><span>${f.n}<small>${f.u} unidades</small></span><span class="pr">${brl(f.p)}</span><button class="pick" type="button" data-pick="f:${f.id}" aria-label="Pedir bandeja de ${f.n}">Pedir</button></div>`).join('');
+
+// ---- janela passo a passo
+let view='menu';
+const STEP={menu:1,csize:1,ctype:1,cflav:1,u:1,f:1,review:2,when:3,data:4,done:4};
+const BACK={menu:null,csize:'menu',ctype:'csize',cflav:'ctype',u:'menu',f:'menu',review:'menu',when:'review',data:'when',done:null};
+function go(v){
+ view=v;$('err').textContent='';
+ document.querySelectorAll('[data-v]').forEach(d=>d.hidden=d.dataset.v!==v);
+ const st=STEP[v];$('wStep').textContent=`Passo ${st} de 4`;
+ [...$('prog').children].forEach((d,i)=>d.className=v==='done'||i+1<st?'done':i+1===st?'cur':'');
+ $('wStep').textContent=v==='done'?'Pedido montado':`Passo ${st} de 4`;
+ if(v==='menu')menuSum();if(v==='csize')sizes();if(v==='ctype')types();if(v==='cflav')combo();
+ if(v==='u')rows('u');if(v==='f')rows('f');if(v==='review')review();if(v==='when')cal();if(v==='data'){recap();map()}
+ $('wb').scrollTop=0;foot();
+}
+function foot(){
+ const next=$('wNext'),send=$('send');
+ $('wBack').hidden=!BACK[view];send.hidden=view!=='data';next.hidden=view==='data'||view==='csize'||view==='ctype'||view==='done';
+ document.querySelector('.wf').hidden=view==='done';
+ if(view==='menu'){next.textContent=cart.length?'Continuar ›':'Escolha uma opção acima';next.disabled=!cart.length}
+ else if(view==='cflav'){next.textContent='Colocar no pedido';next.disabled=picked()!==cSize}
+ else if(view==='u'||view==='f'){next.textContent='Pronto';next.disabled=false}
+ else if(view==='review'){next.textContent='Continuar ›';next.disabled=!cart.length}
+ else if(view==='when'){next.textContent='Continuar ›';next.disabled=!(sel.d&&sel.t)}
+}
+function open(v){$('wz').classList.add('on');document.body.style.overflow='hidden';$('bar').classList.remove('on');go(v);$('wClose').focus()}
+function close(){$('wz').classList.remove('on');document.body.style.overflow='';changed()}
+$('wClose').onclick=close;
+$('wz').addEventListener('click',e=>{if(e.target===$('wz'))close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('wz').classList.contains('on'))close()});
+$('wBack').onclick=()=>{if(BACK[view])go(BACK[view])};
+$('wNext').onclick=()=>{
+ if(view==='menu'||view==='u'||view==='f')go(view==='menu'?'review':'menu');
+ else if(view==='cflav')addCombo();
+ else if(view==='review')go('when');
+ else if(view==='when')go('data');
+};
+function menuSum(){
+ const e=$('menuSum');e.hidden=!cart.length;
+ e.innerHTML=cart.length?`<b>Seu pedido até agora:</b> ${count()} ${count()===1?'item':'itens'} · ${brl(total())}`:'';
+}
+
+// ---- combo
+let cType='frito',cSize=50,mix={};
+function sizes(){$('sizes').innerHTML=SIZES.map(s=>`<button class="card" type="button" data-size="${s}"><b>${s}</b><small>salgados</small><small>Fritos ${brl(combos.frito[s])}<br>Assados ${brl(combos.assado[s])}</small></button>`).join('')}
+function types(){
+ $('ctTitle').textContent=`Combo de ${cSize}: fritos ou assados?`;
+ const ex=t=>units.filter(u=>u.t===t).map(u=>u.n.replace(/ de .*/,'')).filter((v,i,a)=>a.indexOf(v)===i).join(', ');
+ $('types').innerHTML=['frito','assado'].map(t=>`<button class="card" type="button" data-type="${t}"><b>${t==='frito'?'Fritos':'Assados'}</b><small>${ex(t)}</small><small style="color:var(--ink);font-weight:800;font-size:20px;margin-top:6px">${brl(combos[t][cSize])}</small></button>`).join('');
+}
+const flavors=()=>units.filter(u=>u.t===cType);
+const picked=()=>Object.values(mix).reduce((a,b)=>a+b,0);
+function combo(){
+ $('cfTitle').textContent=`Combo de ${cSize} ${cType==='frito'?'fritos':'assados'}: escolha os sabores`;
+ $('cflav').innerHTML=flavors().map(f=>`<div class="fl"><span>${f.n}</span><button class="q" type="button" data-cm="${f.id}" aria-label="Menos ${f.n}">−</button><input class="num" type="number" inputmode="numeric" min="0" value="${mix[f.id]||0}" data-ci="${f.id}" aria-label="Quantidade de ${f.n}"><button class="q p" type="button" data-cp="${f.id}" aria-label="Mais ${f.n}">+</button><button class="trash" type="button" data-cz="${f.id}" aria-label="Zerar ${f.n}">${TR}</button><span class="tsp"></span></div>`).join('');
+ status();
+}
+function status(){
+ const n=picked(),full=n>=cSize;
+ document.querySelectorAll('[data-cp]').forEach(b=>b.disabled=full);
+ document.querySelectorAll('[data-cm]').forEach(b=>{const has=!!mix[b.dataset.cm];b.disabled=!has;const row=b.parentNode;row.querySelector('[data-cz]').hidden=!has;row.querySelector('.tsp').hidden=has;const i=row.querySelector('[data-ci]');if(document.activeElement!==i)i.value=mix[b.dataset.cm]||0});
+ $('cbar').style.width=Math.min(100,n/cSize*100)+'%';
+ $('cdone').innerHTML=full?`Pronto! ${n} de ${cSize} <span>· ${brl(combos[cType][cSize])}</span>`:`${n} de ${cSize} escolhidos <span>· faltam ${cSize-n}</span>`;
+ $('split').textContent=n?'Dividir o que falta entre os escolhidos':'Dividir igualmente entre todos';
+ $('split').hidden=full;$('cclear').hidden=!n;
+ foot();
+}
+$('split').onclick=()=>{
+ let ids=Object.keys(mix).filter(k=>mix[k]>0);if(!ids.length)ids=flavors().map(f=>f.id);
+ let left=cSize-picked(),i=0;while(left>0){mix[ids[i%ids.length]]=(mix[ids[i%ids.length]]||0)+1;left--;i++}status();
+};
+$('cclear').onclick=()=>{mix={};status()};
+$('cflav').addEventListener('input',e=>{
+ const i=e.target.closest('[data-ci]');if(!i)return;const id=i.dataset.ci;
+ const others=picked()-(mix[id]||0);let v=num(i.value);
+ if(v>cSize-others){v=cSize-others;i.value=v;toast(`O combo tem ${cSize} salgados`)}
+ if(v)mix[id]=v;else delete mix[id];status();
+});
+$('cflav').addEventListener('change',e=>{if(e.target.closest('[data-ci]'))status()});
+function addCombo(){
+ if(picked()!==cSize)return;
+ const k='c:'+cType+cSize+':'+Object.entries(mix).sort().map(e=>e.join('=')).join(',');
+ const l=cart.find(x=>x.k===k);if(l)l.qty++;else cart.push({k,kind:'c',type:cType,size:cSize,mix:{...mix},qty:1});
+ mix={};toast('Combo colocado no pedido');changed();go('review');
+}
+
+// ---- avulsos e congelados dentro da janela
+function rows(kind){
+ const list=kind==='u'?units:frozen;
+ $(kind==='u'?'wu':'wf').innerHTML=list.map(it=>{const q=qtyOf(kind,it.id);return `<div class="fl"><span>${it.n}<small style="display:block;color:var(--mut);font-weight:400;font-size:15px">${brl(it.p)}${kind==='f'?` · ${it.u} unidades`:` · ${it.t}`}</small></span><button class="q" type="button" data-d="${kind}:${it.id}" ${q?'':'disabled'} aria-label="Menos ${it.n}">−</button><input class="num" type="number" inputmode="numeric" min="0" value="${q}" data-qi="${kind}:${it.id}" aria-label="Quantidade de ${it.n}"><button class="q p" type="button" data-a="${kind}:${it.id}" aria-label="Mais ${it.n}">+</button>${q?`<button class="trash" type="button" data-z="${kind}:${it.id}" aria-label="Zerar ${it.n}">${TR}</button>`:'<span class="tsp"></span>'}</div>`}).join('');
+}
+
+// ---- conferir
+function review(){
+ $('lines').innerHTML=cart.length?cart.map(l=>`<div class="li"><div class="t"><b>${lineName(l)}</b><span>${brl(l.qty*linePrice(l))}</span></div><small>${lineDetail(l)}</small><div class="c"><button class="q" type="button" data-li="${l.k}" data-dl="-1" aria-label="Menos um">−</button><input class="num" type="number" inputmode="numeric" min="0" value="${l.qty}" data-lq="${l.k}" aria-label="Quantidade"><button class="q p" type="button" data-li="${l.k}" data-dl="1" aria-label="Mais um">+</button><button class="trash" type="button" data-zl="${l.k}" aria-label="Tirar ${lineName(l)}">${TR}</button></div></div>`).join('')+`<div class="total"><span>Total</span><span>${brl(total())}</span></div>`
+  :'<p class="empty">Seu pedido está vazio.</p>';
+ const av=cart.filter(l=>l.kind==='u').reduce((a,l)=>a+l.qty,0);
+ $('tip').innerHTML=av>=20?`<div class="tip"><b>Dica para economizar:</b> você escolheu ${av} salgados avulsos. No combo de 25 você também escolhe os sabores e paga a partir de ${brl(combos.frito[25])}.<br><button class="tl" type="button" data-go="combo">Ver combos</button></div>`:'';
+}
+
+// ---- cliques
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.open){open(d.open==='start'?'menu':d.open==='combo'?'csize':'review')}
+ else if(d.go){d.go==='combo'?go('csize'):go(d.go)}
+ else if(d.pick){const[k,id]=d.pick.split(':');if(!qtyOf(k,id))setQty(k,id,1);open(k);toast('Item colocado no pedido')}
+ else if(d.size){cSize=+d.size;mix={};go('ctype')}
+ else if(d.type){cType=d.type;mix={};go('cflav')}
+ else if(d.cp){if(picked()<cSize){mix[d.cp]=(mix[d.cp]||0)+1;status()}}
+ else if(d.cm){mix[d.cm]--;if(mix[d.cm]<=0)delete mix[d.cm];status()}
+ else if(d.cz){delete mix[d.cz];status()}
+ else if(d.a){const[k,id]=d.a.split(':');setQty(k,id,qtyOf(k,id)+1)}
+ else if(d.d){const[k,id]=d.d.split(':');setQty(k,id,qtyOf(k,id)-1)}
+ else if(d.z){const[k,id]=d.z.split(':');setQty(k,id,0)}
+ else if(d.li){const l=cart.find(x=>x.k===d.li);if(l){l.qty+=+d.dl;if(l.qty<=0)cart=cart.filter(x=>x!==l);changed()}}
+ else if(d.zl){cart=cart.filter(x=>x.k!==d.zl);changed()}
+});
+document.addEventListener('change',e=>{
+ const i=e.target;
+ if(i.dataset.qi){const[k,id]=i.dataset.qi.split(':');setQty(k,id,num(i.value))}
+ else if(i.dataset.lq){const l=cart.find(x=>x.k===i.dataset.lq);if(l){l.qty=Math.min(999,num(i.value));if(!l.qty)cart=cart.filter(x=>x!==l);changed()}}
+});
+document.addEventListener('focusin',e=>{if(e.target.matches('.num'))e.target.select()});
+
+// ---- quando: calendário e horários
+// Ajuste aqui: dias de funcionamento (0=domingo … 6=sábado) e faixa de horário
+const OPEN_DAYS=[0,1,2,3,4,5,6],FIRST='09:00',LAST='20:00',MAX_DAYS=60,MIN_LEAD_MIN=60;
+let mode='del',sel={d:null,t:null},calView=new Date();calView.setDate(1);
+const pad=n=>String(n).padStart(2,'0');
+const dkey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const fromKey=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};
+const fmtDay=k=>fromKey(k).toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'});
+const toMin=t=>{const[h,m]=t.split(':').map(Number);return h*60+m};
+const SLOTS=[];for(let m=toMin(FIRST);m<=toMin(LAST);m+=30)SLOTS.push(`${pad(Math.floor(m/60))}:${pad(m%60)}`);
+const today0=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+const limit=()=>{const d=today0();d.setDate(d.getDate()+MAX_DAYS);return d};
+const slotOK=(k,t)=>{const d=fromKey(k);d.setMinutes(toMin(t));return d-new Date()>=MIN_LEAD_MIN*60000};
+const dayOK=d=>d>=today0()&&d<=limit()&&OPEN_DAYS.includes(d.getDay())&&SLOTS.some(t=>slotOK(dkey(d),t));
+function cal(){
+ const y=calView.getFullYear(),mo=calView.getMonth(),first=new Date(y,mo,1).getDay(),n=new Date(y,mo+1,0).getDate(),tk=dkey(today0());
+ $('calTitle').textContent=calView.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+ let h='';for(let i=0;i<first;i++)h+='<span></span>';
+ for(let i=1;i<=n;i++){const d=new Date(y,mo,i),k=dkey(d),ok=dayOK(d);
+  h+=`<button type="button" data-day="${k}" ${ok?'':'disabled'} aria-pressed="${sel.d===k}" class="${k===tk?'today':''}" aria-label="${d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}">${i}</button>`}
+ $('calDays').innerHTML=h;
+ const t0=today0();$('calPrev').disabled=y<t0.getFullYear()||(y===t0.getFullYear()&&mo<=t0.getMonth());
+ const L=limit();$('calNext').disabled=y>L.getFullYear()||(y===L.getFullYear()&&mo>=L.getMonth());
+ if(sel.d&&!dayOK(fromKey(sel.d))){sel.d=null;sel.t=null}
+ slots();
+}
+function slots(){
+ if(!sel.d){$('slots').innerHTML='<p>Primeiro toque em um dia no calendário.</p>';warn();return}
+ if(sel.t&&!slotOK(sel.d,sel.t))sel.t=null;
+ $('slots').innerHTML=SLOTS.map(t=>`<button type="button" data-slot="${t}" ${slotOK(sel.d,t)?'':'disabled'} aria-pressed="${sel.t===t}">${t}</button>`).join('');
+ warn();
+}
+function warn(){
+ let on=false;if(sel.d&&sel.t){const d=fromKey(sel.d);d.setMinutes(toMin(sel.t));on=d-new Date()<24*3600000}
+ $('warn').textContent=on?'Pedido com menos de 24 h de antecedência: alguns sabores podem não estar disponíveis. A gente confirma pelo WhatsApp.':'';
+ $('warn').classList.toggle('on',on);foot();
+}
+$('calPrev').onclick=()=>{calView.setMonth(calView.getMonth()-1);cal()};
+$('calNext').onclick=()=>{calView.setMonth(calView.getMonth()+1);cal()};
+$('calDays').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b||b.disabled)return;sel.d=b.dataset.day;sel.t=null;cal();$('slotLbl').scrollIntoView({block:'start',behavior:'smooth'})});
+$('slots').addEventListener('click',e=>{const b=e.target.closest('[data-slot]');if(!b||b.disabled)return;sel.t=b.dataset.slot;slots()});
+const setMode=m=>{mode=m;$('mDel').setAttribute('aria-pressed',m==='del');$('mPick').setAttribute('aria-pressed',m!=='del');$('addrBox').hidden=m!=='del';if(view==='data')map()};
+$('mDel').onclick=()=>setMode('del');$('mPick').onclick=()=>setMode('pick');
+setInterval(()=>{if(view==='when'&&$('wz').classList.contains('on'))cal()},60000);
+
+// ---- seus dados e envio
+const v=id=>$(id).value.trim();
+let orderCode=null;
+function code(){
+ if(!orderCode){const A='ACDEFGHJKMNPQRTUVWXY34679',n=new Date();let r='';for(let i=0;i<3;i++)r+=A[Math.floor(Math.random()*A.length)];orderCode=`B-${pad(n.getDate())}${pad(n.getMonth()+1)}-${r}`}
+ return orderCode;
+}
+function message(){
+ const out=[`*Pedido ${code()}* – Batistuta Salgados Gourmet`,''];
+ for(const l of cart){out.push(`${l.qty}x ${lineName(l)} — ${brl(l.qty*linePrice(l))}`);if(l.kind==='c')out.push(`   (${lineDetail(l)})`)}
+ out.push('',`*Total:* ${brl(total())}`);
+ if(sel.d&&sel.t)out.push(`*${mode==='del'?'Entrega':'Retirada'}:* ${fmtDay(sel.d)} às ${sel.t}`);
+ if(mode==='del'){out.push(`*Endereço:* ${v('fAddr')||'(localização pelo mapa)'}`);if(geo||v('fAddr'))out.push(`*Mapa:* ${mapsUrl()}`)}
+ out.push(`*Nome:* ${v('fName')}`);if(v('fNote'))out.push(`*Obs.:* ${v('fNote')}`);
+ return out.join('\n');
+}
+let geo=null,mapT;
+const mapQuery=()=>geo?`${geo.lat},${geo.lng}`:v('fAddr');
+const mapsUrl=()=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery())}`;
+function map(){
+ const q=mapQuery(),ok=mode==='del'&&(geo||q.length>=8);
+ $('mapBox').hidden=!ok;if(!ok)return;
+ const src=`https://maps.google.com/maps?q=${encodeURIComponent(q)}&z=16&output=embed`;
+ if($('map').getAttribute('src')!==src)$('map').setAttribute('src',src);
+ $('mapLink').href=mapsUrl();
+}
+$('fAddr').addEventListener('input',()=>{clearTimeout(mapT);mapT=setTimeout(map,900)});
+$('geoMsg').addEventListener('click',e=>{if(e.target.id==='noGeo'){geo=null;$('geoMsg').textContent='';map();recap()}});
+$('geo').onclick=()=>{
+ const m=$('geoMsg');
+ if(!navigator.geolocation){m.textContent='Seu celular não permitiu pegar a localização. Escreva o endereço, por favor.';return}
+ m.textContent='Buscando sua localização…';
+ try{navigator.geolocation.getCurrentPosition(p=>{
+  geo={lat:+p.coords.latitude.toFixed(6),lng:+p.coords.longitude.toFixed(6)};
+  m.innerHTML='Localização encontrada e marcada no mapa. Escreva também o número e um ponto de referência, se puder. <button type="button" id="noGeo" style="border:0;background:none;color:var(--gold-d);font:700 15px Archivo,sans-serif;text-decoration:underline;cursor:pointer;padding:6px 0">Usar só o endereço digitado</button>';
+  map();recap();
+ },()=>{m.textContent='Não foi possível pegar a localização. Escreva o endereço, por favor.'},{enableHighAccuracy:true,timeout:15000})}
+ catch(e){m.textContent='Não foi possível pegar a localização. Escreva o endereço, por favor.'}
+};
+function recap(){
+ $('recap').textContent=`Pedido ${code()}\nResumo: ${count()} ${count()===1?'item':'itens'} · ${brl(total())}\n${mode==='del'?'Entrega':'Retirada'}: ${sel.d?fmtDay(sel.d):''} às ${sel.t||''}`;
+ $('send').href=`https://wa.me/${WA}?text=${encodeURIComponent(message())}`;
+}
+['fName','fAddr','fNote'].forEach(id=>$(id).addEventListener('input',()=>{$('err').textContent='';recap()}));
+$('send').addEventListener('click',e=>{
+ let m='';if(!cart.length)m='Seu pedido está vazio.';else if(!sel.d||!sel.t)m='Volte e escolha o dia e o horário.';
+ else if(!v('fName'))m='Escreva seu nome.';else if(mode==='del'&&!v('fAddr')&&!geo)m='Escreva o endereço de entrega ou use sua localização.';
+ if(m){e.preventDefault();$('err').textContent=m;return}
+ recap();
+ const href=$('send').href,c=code(),rc=$('recap').textContent.replace(/^Pedido .*\n/,'');
+ setTimeout(()=>{
+  $('dCode').textContent=c;$('dRecap').textContent=rc;$('dWa').href=href;
+  cart=[];orderCode=null;sel={d:null,t:null};geo=null;$('geoMsg').textContent='';$('fNote').value='';changed();go('done');
+ },300);
+});
+$('dNew').onclick=()=>go('menu');
+$('dClose').onclick=close;
+const hi=`https://wa.me/${WA}?text=${encodeURIComponent('Olá! Vim pelo site da Batistuta Salgados Gourmet.')}`;$('heroWa').href=$('footWa').href=hi;
+changed();
+}
+</script>
+</body>
+</html>
