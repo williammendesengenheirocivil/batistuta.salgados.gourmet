@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Batistuta Salgados Gourmet</title>
 <meta name="claude:search" content="Site com fotos dos salgados da Batistuta Salgados Gourmet, com tabela de combos de 25 a 100 salgados fritos ou assados, cardápio por unidade, bandejas de congelados e um pedido passo a passo em letras grandes: escolher, conferir, marcar dia e horário e enviar pelo WhatsApp. Visual branco e limpo com detalhes em dourado, verde e vermelho. Site de salgaderia, delivery de salgados e encomenda para festa.">
+<link rel="icon" href="logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
@@ -32,8 +33,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <body>
 
 <style>
-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px);background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:6px max(5vw,18px);background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .logo{display:flex;align-items:baseline;gap:8px;text-decoration:none;color:var(--ink)}
+.logo img{height:72px;width:auto;display:block}.flogo{background:#fff;border-radius:16px;padding:8px 12px}.flogo img{height:80px}
 .logo b{font-weight:900;font-size:24px;letter-spacing:-.5px}.logo i{width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block}.logo span{font-size:13px;color:var(--mut)}
 nav{display:flex;gap:24px;margin-left:auto;font-weight:600;font-size:16px}nav a{text-decoration:none;color:var(--ink)}nav a:hover{color:var(--gold-d)}
 .order{min-height:48px;padding:0 10px 0 18px;border-radius:12px;border:0;background:var(--ink);color:#fff;font:800 16px Archivo,sans-serif;display:flex;align-items:center;gap:10px;cursor:pointer}
@@ -41,7 +43,7 @@ nav{display:flex;gap:24px;margin-left:auto;font-weight:600;font-size:16px}nav a{
 @media(max-width:860px){nav{display:none}.order{margin-left:auto}.logo span{display:none}}
 </style>
 <header>
-  <a class="logo" href="#topo"><b>batistuta</b><i></i><span>salgados gourmet</span></a>
+  <a class="logo" href="#topo"><img src="logo.jpg" alt="Batistuta Salgados Gourmet" width="520" height="375"></a>
   <nav><a href="#combos">Combos</a><a href="#cardapio">Cardápio</a><a href="#congelados">Congelados</a><a href="#como">Como funciona</a></nav>
   <button class="order" data-open="start" type="button">Fazer pedido <span id="count">0</span></button>
 </header>
@@ -50,6 +52,7 @@ nav{display:flex;gap:24px;margin-left:auto;font-weight:600;font-size:16px}nav a{
 .hero{display:flex;flex-wrap:wrap;gap:clamp(28px,5vw,56px);align-items:center}
 .hero>div:first-child{flex:1 1 480px}
 .hero h1{font-size:clamp(40px,6vw,62px);letter-spacing:-.04em}
+.hlogo{display:block;height:clamp(110px,14vw,160px);width:auto;margin:0 0 18px -8px}
 .rule{width:96px;height:6px;background:var(--gold);margin:24px 0}
 .hero p{margin:0 0 28px;color:var(--mut);font-size:19px;max-width:52ch}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
@@ -63,6 +66,7 @@ nav{display:flex;gap:24px;margin-left:auto;font-weight:600;font-size:16px}nav a{
 <section class="band" id="topo">
  <div class="wrap hero">
   <div>
+   <img class="hlogo" src="logo.jpg" alt="" width="520" height="375">
    <h1>Você escolhe os sabores. A gente frita, assa e entrega.</h1>
    <div class="rule"></div>
    <p>Salgados artesanais, feitos à mão e sob demanda, com os melhores ingredientes. Monte seu pedido aqui e ele chega pronto no nosso WhatsApp. Para garantir disponibilidade de sabores, faça o pedido com antecedência.</p>
@@ -165,7 +169,7 @@ footer .logo{color:#fff}
  </div>
 </section>
 <footer>
-  <a class="logo" href="#topo"><b>batistuta</b><i></i><span style="color:#9a9a9a">salgados gourmet</span></a>
+  <a class="logo flogo" href="#topo"><img src="logo.jpg" alt="Batistuta Salgados Gourmet" width="520" height="375" loading="lazy"></a>
   <span>Pix e cartões · Entrega em domicílio (sujeita a taxa)</span>
   <div class="soc">
    <a id="footWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.6 19z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z" fill="currentColor" stroke="none"/></svg></a>
