@@ -599,15 +599,27 @@ function code(){
  return orderCode;
 }
 function message(){
- const out=[`*Pedido ${code()}* – Batistuta Salgados Gourmet`,''];
- for(const l of cart){out.push(`${l.qty}x ${lineName(l)} — ${brl(l.qty*linePrice(l))}`);if(l.kind==='c')out.push(`   (${lineDetail(l)})`)}
- out.push('');
- if(mode==='del'){out.push(`*Subtotal:* ${brl(total())}`);out.push(fee.st==='ok'?`*Taxa de entrega:* ${brl(fee.val)}`:'*Taxa de entrega:* a combinar')}
- out.push(`*Total:* ${brl(total()+feeVal())}${mode==='del'&&fee.st!=='ok'?' + taxa de entrega':''}`);
- if(sel.d&&sel.t)out.push(`*${mode==='del'?'Entrega':'Retirada'}:* ${fmtDay(sel.d)} às ${sel.t}`);
- if(mode==='del'){out.push(`*Endereço:* ${v('fAddr')||'(localização pelo mapa)'}`);if(geo||v('fAddr'))out.push(`*Mapa:* ${mapsUrl()}`)}
- out.push(`*Nome:* ${v('fName')}`);if(v('fNote'))out.push(`*Obs.:* ${v('fNote')}`);
- return out.join('\n');
+ const L=[],sep='━━━━━━━━━━━━━━';
+ L.push(`*PEDIDO ${code()}*`,'Batistuta Salgados Gourmet',sep);
+ L.push(`*Cliente:* ${v('fName')}`);
+ if(sel.d&&sel.t)L.push(`*${mode==='del'?'Entrega':'Retirada'}:* ${fmtDay(sel.d)} às ${sel.t}`);
+ if(mode==='del'){L.push(`*Endereço:* ${v('fAddr')||'(localização pelo mapa)'}`);if(geo||v('fAddr'))L.push(`*Mapa:* ${mapsUrl()}`)}
+ else L.push('*Retira na loja*');
+ L.push(sep);
+ const cs=cart.filter(l=>l.kind==='c'),us=cart.filter(l=>l.kind==='u'),fs=cart.filter(l=>l.kind==='f');
+ if(cs.length){L.push('*COMBOS*');cs.forEach(l=>{L.push(`▪ ${l.qty}x Combo ${l.size} ${l.type==='frito'?'fritos':'assados'} — ${brl(l.qty*linePrice(l))}`);Object.entries(l.mix).forEach(([id,q])=>L.push(`     • ${q} ${byU[id].n}`))});L.push('')}
+ if(us.length){L.push('*AVULSOS*');us.forEach(l=>L.push(`▪ ${l.qty} ${byU[l.id].n} — ${brl(l.qty*linePrice(l))}`));L.push('')}
+ if(fs.length){L.push('*CONGELADOS*');fs.forEach(l=>L.push(`▪ ${l.qty} bandeja${l.qty>1?'s':''} ${byF[l.id].n} (${byF[l.id].u} un.) — ${brl(l.qty*linePrice(l))}`));L.push('')}
+ const prontos=cs.reduce((a,l)=>a+l.qty*l.size,0)+us.reduce((a,l)=>a+l.qty,0);
+ const band=fs.reduce((a,l)=>a+l.qty,0);
+ const prod=[prontos?`${prontos} salgados prontos`:'',band?`${band} bandeja${band>1?'s':''} congelada${band>1?'s':''}`:''].filter(Boolean).join(' + ');
+ if(prod)L.push(`*Produção:* ${prod}`);
+ L.push(sep);
+ L.push(`Subtotal: ${brl(total())}`);
+ if(mode==='del')L.push(fee.st==='ok'?`Taxa de entrega: ${brl(fee.val)}`:'Taxa de entrega: *a combinar*');
+ L.push(`*TOTAL: ${brl(total()+feeVal())}*${mode==='del'&&fee.st!=='ok'?' + entrega':''}`);
+ if(v('fNote')){L.push(sep,`*Observação:* ${v('fNote')}`)}
+ return L.join('\n');
 }
 let geo=null,mapT;
 // Taxa de entrega por distância (ajuste aqui)
