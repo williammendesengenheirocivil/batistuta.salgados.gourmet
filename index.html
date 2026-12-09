@@ -71,7 +71,7 @@ nav{display:flex;gap:24px;margin-left:auto;font-weight:600;font-size:16px}nav a{
    <div class="rule"></div>
    <p>Salgados artesanais, feitos à mão e sob demanda, com os melhores ingredientes. Monte seu pedido aqui e ele chega pronto no nosso WhatsApp. Para garantir disponibilidade de sabores, faça o pedido com antecedência.</p>
    <div class="ctas"><button class="btn" data-open="start" type="button">Fazer meu pedido</button><a class="btn wa" id="heroWa" href="#" target="_blank" rel="noopener">Chamar no WhatsApp</a></div>
-   <div class="stats"><div><b>12</b>sabores</div><div><b>24 h</b>de antecedência</div></div>
+   <div class="stats"><div><b>13</b>sabores</div><div><b>24 h</b>de antecedência</div></div>
   </div>
   <div class="tiles">
    <figure class="tile"><img src="coxinha.jpg" alt="Coxinhas de frango em prato branco com molhos" width="720" height="720"><figcaption>Coxinha</figcaption></figure>
@@ -129,7 +129,6 @@ nav{display:flex;gap:24px;margin-left:auto;font-weight:600;font-size:16px}nav a{
    <figure><img src="risole.jpg" alt="Risoles" loading="lazy"><figcaption>Risole</figcaption></figure>
    <figure><img src="kibe.jpg" alt="Kibes" loading="lazy"><figcaption>Kibe</figcaption></figure>
    <figure><img src="empada.jpg" alt="Empadas" loading="lazy"><figcaption>Empada</figcaption></figure>
-   <figure><img src="croquete.jpg" alt="Croquetes" loading="lazy"><figcaption>Croquete</figcaption></figure>
   </div>
   <div class="list" id="ulist"></div>
  </div>
@@ -372,7 +371,7 @@ input.f,textarea.f{width:100%;font:18px Archivo,sans-serif;padding:14px 16px;bor
 {
 const WA='5514997955550';
 const units=[
- {id:'bq',n:'Bolinha de queijo',p:1.6,t:'frito'},{id:'cf',n:'Coxinha de frango',p:1.6,t:'frito'},
+ {id:'bq',n:'Bolinha de queijo',p:1.6,t:'frito'},{id:'cf',n:'Coxinha de frango',p:1.6,t:'frito'},{id:'cc',n:'Coxinha de carne',p:1.6,t:'frito'},
  {id:'kb',n:'Kibe',p:1.6,t:'frito'},{id:'rpq',n:'Risole de presunto e queijo',p:1.6,t:'frito'},
  {id:'rm',n:'Risole de milho',p:1.6,t:'frito'},{id:'rp',n:'Risole de palmito',p:1.6,t:'frito'},
  {id:'ef',n:'Empada de frango',p:1.8,t:'assado'},{id:'ep',n:'Empada de palmito',p:1.8,t:'assado'},
@@ -382,7 +381,7 @@ const units=[
 const UNIT={frito:1.6,assado:1.8};
 const frozen=[
  {id:'zbq',n:'Bolinha de queijo',u:15,t:'frito'},{id:'zcc',n:'Coxinha de carne',u:15,t:'frito'},{id:'zcf',n:'Coxinha de frango',u:15,t:'frito'},
- {id:'zkc',n:'Croquete de carne',u:12,t:'frito'},{id:'zkf',n:'Croquete de frango',u:12,t:'frito'},{id:'zef',n:'Empada de frango',u:12,t:'assado'},
+ {id:'zef',n:'Empada de frango',u:12,t:'assado'},
  {id:'zep',n:'Empada de palmito',u:12,t:'assado'},{id:'zec',n:'Esfirra de carne',u:9,t:'assado'},{id:'zenc',n:'Enroladinho de calabresa',u:10,t:'assado'},
  {id:'zenpq',n:'Enroladinho de presunto e queijo',u:10,t:'assado'},{id:'zkb',n:'Kibe',u:12,t:'frito'},{id:'zrpq',n:'Risole de presunto e queijo',u:12,t:'frito'},
  {id:'zrm',n:'Risole de milho',u:12,t:'frito'},{id:'zrp',n:'Risole de palmito',u:12,t:'frito'}].map(f=>({...f,p:Math.round(f.u*UNIT[f.t]*100)/100}));
