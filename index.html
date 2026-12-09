@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Batistuta Salgados Gourmet</title>
 <meta name="claude:search" content="Site com fotos dos salgados da Batistuta Salgados Gourmet, com tabela de combos de 25 a 100 salgados fritos ou assados, cardápio por unidade, bandejas de congelados e um pedido passo a passo em letras grandes: escolher, conferir, marcar dia e horário e enviar pelo WhatsApp. Visual branco e limpo com detalhes em dourado, verde e vermelho. Site de salgaderia, delivery de salgados e encomenda para festa.">
-<link rel="icon" href="logo.jpg">
+<link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
@@ -43,7 +43,7 @@ nav{display:flex;gap:24px;margin-left:auto;font-weight:600;font-size:16px}nav a{
 @media(max-width:860px){nav{display:none}.order{margin-left:auto}.logo span{display:none}}
 </style>
 <header>
-  <a class="logo" href="#topo"><img src="logo.jpg" alt="Batistuta Salgados Gourmet" width="520" height="375"></a>
+  <a class="logo" href="#topo"><img src="logo.png" alt="Batistuta Salgados Gourmet"></a>
   <nav><a href="#combos">Combos</a><a href="#cardapio">Cardápio</a><a href="#congelados">Congelados</a><a href="#como">Como funciona</a></nav>
   <button class="order" data-open="start" type="button">Fazer pedido <span id="count">0</span></button>
 </header>
@@ -66,7 +66,7 @@ nav{display:flex;gap:24px;margin-left:auto;font-weight:600;font-size:16px}nav a{
 <section class="band" id="topo">
  <div class="wrap hero">
   <div>
-   <img class="hlogo" src="logo.jpg" alt="" width="520" height="375">
+   <img class="hlogo" src="logo.png" alt="">
    <h1>Você escolhe os sabores. A gente frita, assa e entrega.</h1>
    <div class="rule"></div>
    <p>Salgados artesanais, feitos à mão e sob demanda, com os melhores ingredientes. Monte seu pedido aqui e ele chega pronto no nosso WhatsApp. Para garantir disponibilidade de sabores, faça o pedido com antecedência.</p>
@@ -169,7 +169,7 @@ footer .logo{color:#fff}
  </div>
 </section>
 <footer>
-  <a class="logo flogo" href="#topo"><img src="logo.jpg" alt="Batistuta Salgados Gourmet" width="520" height="375" loading="lazy"></a>
+  <a class="logo flogo" href="#topo"><img src="logo.png" alt="Batistuta Salgados Gourmet" loading="lazy"></a>
   <span>Pix e cartões · Entrega em domicílio (sujeita a taxa)</span>
   <div class="soc">
    <a id="footWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.6 19z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z" fill="currentColor" stroke="none"/></svg></a>
@@ -378,13 +378,15 @@ const units=[
  {id:'ef',n:'Empada de frango',p:1.8,t:'assado'},{id:'ep',n:'Empada de palmito',p:1.8,t:'assado'},
  {id:'ec',n:'Esfirra de carne',p:1.8,t:'assado'},{id:'efr',n:'Esfirra de frango',p:1.8,t:'assado'},
  {id:'enc',n:'Enroladinho de calabresa',p:1.8,t:'assado'},{id:'enpq',n:'Enroladinho de presunto e queijo',p:1.8,t:'assado'}];
+// Bandejas congeladas: preço = quantidade × preço da unidade (frito R$ 1,60, assado R$ 1,80)
+const UNIT={frito:1.6,assado:1.8};
 const frozen=[
- {id:'zbq',n:'Bolinha de queijo',u:15,p:25.5},{id:'zcc',n:'Coxinha de carne',u:15,p:25.5},{id:'zcf',n:'Coxinha de frango',u:15,p:25.5},
- {id:'zkc',n:'Croquete de carne',u:12,p:20.3},{id:'zkf',n:'Croquete de frango',u:12,p:20.3},{id:'zef',n:'Empada de frango',u:12,p:20.3},
- {id:'zep',n:'Empada de palmito',u:12,p:20.3},{id:'zec',n:'Esfirra de carne',u:9,p:15.2},{id:'zenc',n:'Enroladinho de calabresa',u:10,p:16.9},
- {id:'zenpq',n:'Enroladinho de presunto e queijo',u:10,p:16.9},{id:'zkb',n:'Kibe',u:12,p:20.3},{id:'zrpq',n:'Risole de presunto e queijo',u:12,p:20.3},
- {id:'zrm',n:'Risole de milho',u:12,p:20.3},{id:'zrp',n:'Risole de palmito',u:12,p:20.3}];
-const combos={frito:{25:34.99,50:66.99,60:78.99,80:103.99,100:125.99},assado:{25:39.99,50:76.99,60:90.99,80:117.99,100:144.99}};
+ {id:'zbq',n:'Bolinha de queijo',u:15,t:'frito'},{id:'zcc',n:'Coxinha de carne',u:15,t:'frito'},{id:'zcf',n:'Coxinha de frango',u:15,t:'frito'},
+ {id:'zkc',n:'Croquete de carne',u:12,t:'frito'},{id:'zkf',n:'Croquete de frango',u:12,t:'frito'},{id:'zef',n:'Empada de frango',u:12,t:'assado'},
+ {id:'zep',n:'Empada de palmito',u:12,t:'assado'},{id:'zec',n:'Esfirra de carne',u:9,t:'assado'},{id:'zenc',n:'Enroladinho de calabresa',u:10,t:'assado'},
+ {id:'zenpq',n:'Enroladinho de presunto e queijo',u:10,t:'assado'},{id:'zkb',n:'Kibe',u:12,t:'frito'},{id:'zrpq',n:'Risole de presunto e queijo',u:12,t:'frito'},
+ {id:'zrm',n:'Risole de milho',u:12,t:'frito'},{id:'zrp',n:'Risole de palmito',u:12,t:'frito'}].map(f=>({...f,p:Math.round(f.u*UNIT[f.t]*100)/100}));
+const combos={frito:{25:38.99,50:73.99,60:87.99,80:115.99,100:140.99},assado:{25:43.99,50:83.99,60:99.99,80:129.99,100:159.99}};
 const SIZES=[25,50,60,80,100];
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const $=id=>document.getElementById(id);
