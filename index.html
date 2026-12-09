@@ -601,7 +601,7 @@ function message(){
  const out=[`*Pedido ${code()}* – Batistuta Salgados Gourmet`,''];
  for(const l of cart){out.push(`${l.qty}x ${lineName(l)} — ${brl(l.qty*linePrice(l))}`);if(l.kind==='c')out.push(`   (${lineDetail(l)})`)}
  out.push('');
- if(mode==='del'){out.push(`*Subtotal:* ${brl(total())}`);out.push(fee.st==='ok'?`*Taxa de entrega:* ${brl(fee.val)} (cerca de ${kmTxt(fee.km)} km)`:'*Taxa de entrega:* a combinar')}
+ if(mode==='del'){out.push(`*Subtotal:* ${brl(total())}`);out.push(fee.st==='ok'?`*Taxa de entrega:* ${brl(fee.val)}`:'*Taxa de entrega:* a combinar')}
  out.push(`*Total:* ${brl(total()+feeVal())}${mode==='del'&&fee.st!=='ok'?' + taxa de entrega':''}`);
  if(sel.d&&sel.t)out.push(`*${mode==='del'?'Entrega':'Retirada'}:* ${fmtDay(sel.d)} às ${sel.t}`);
  if(mode==='del'){out.push(`*Endereço:* ${v('fAddr')||'(localização pelo mapa)'}`);if(geo||v('fAddr'))out.push(`*Mapa:* ${mapsUrl()}`)}
@@ -621,8 +621,8 @@ const kmTxt=k=>k.toLocaleString('pt-BR',{maximumFractionDigits:1});
 function feeShow(){
  const b=$('feeBox');b.hidden=mode!=='del'||fee.st==='idle';b.className='fee';
  if(fee.st==='calc'){b.classList.add('wait');b.textContent='Calculando a taxa de entrega…'}
- else if(fee.st==='ok')b.innerHTML=`Taxa de entrega: <b>${brl(fee.val)}</b><small>Distância aproximada: ${kmTxt(fee.km)} km</small>`;
- else if(fee.st==='far'){b.classList.add('ask');b.innerHTML=`Taxa de entrega: <b>a combinar</b><small>Seu endereço fica a cerca de ${kmTxt(fee.km)} km. Combinamos a taxa pelo WhatsApp.</small>`}
+ else if(fee.st==='ok')b.innerHTML=`Taxa de entrega: <b>${brl(fee.val)}</b>`;
+ else if(fee.st==='far'){b.classList.add('ask');b.innerHTML=`Taxa de entrega: <b>a combinar</b><small>Combinamos a taxa pelo WhatsApp.</small>`}
  else if(fee.st==='nf'){b.classList.add('ask');b.innerHTML=`Taxa de entrega: <b>a combinar</b><small>Não achamos o endereço no mapa. Confira a rua e o número, ou use "Usar minha localização atual". Se preferir, combinamos a taxa pelo WhatsApp.</small>`}
  recap();
 }
