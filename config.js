@@ -10,8 +10,8 @@
 // =====================================================================
 window.BATISTUTA_CONFIG = {
   firebase: {
-    apiKey: '',        // ex.: 'AIzaSy...'
-    authDomain: '',    // ex.: 'batistuta-xxxx.firebaseapp.com'
-    projectId: ''      // ex.: 'batistuta-xxxx'
+    apiKey: 'AIzaSyDGkT06ok5yesnVFzhUZAs117I0ziC7xTU',        // ex.: 'AIzaSy...'
+    authDomain: 'batistuta-aea03.firebaseapp.com',    // ex.: 'batistuta-xxxx.firebaseapp.com'
+    projectId: 'batistuta-aea03'      // ex.: 'batistuta-xxxx'
   }
 };
