@@ -1,0 +1,61 @@
+rules_version = '2';
+// =====================================================================
+// Regras do banco (Firestore) — Batistuta Salgados Gourmet
+// Como usar: Firestore Database > aba "Regras" > apague tudo, cole este
+// arquivo inteiro e clique em "Publicar".
+//
+// - O site (sem login) só pode CRIAR pedido novo e LER o cardápio.
+// - O painel só funciona para quem estiver logado E cadastrado na
+//   coleção "equipe" (um documento por e-mail de atendente).
+// - Administradores (lista abaixo, ou papel "admin" na coleção equipe)
+//   podem incluir e remover pessoas da equipe pelo próprio painel.
+// =====================================================================
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function emailLogado() {
+      return request.auth != null && request.auth.token.email != null;
+    }
+    // Administradores fixos: só valem com e-mail verificado (login Google).
+    function adminFixo() {
+      return emailLogado() && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() in ['taniamarcia.mendes15@gmail.com'];
+    }
+    function cadastro() {
+      return /databases/$(database)/documents/equipe/$(request.auth.token.email.lower());
+    }
+    function ehAdmin() {
+      return adminFixo() || (emailLogado() && exists(cadastro()) && get(cadastro()).data.papel == 'admin');
+    }
+    function daEquipe() {
+      return adminFixo() || (emailLogado() && exists(cadastro()));
+    }
+
+    match /pedidos/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['codigo','criado_em','status','cliente','telefone','modo','endereco','mapa_url','lat','lng','dia','hora','itens','subtotal','taxa','total','obs','historico'])
+                    && request.resource.data.status == 'novo'
+                    && request.resource.data.codigo is string && request.resource.data.codigo.size() < 30
+                    && request.resource.data.cliente is string && request.resource.data.cliente.size() > 0 && request.resource.data.cliente.size() < 120
+                    && request.resource.data.modo in ['entrega','retirada']
+                    && request.resource.data.itens is list && request.resource.data.itens.size() > 0 && request.resource.data.itens.size() < 60
+                    && request.resource.data.total is number;
+      allow read, update: if daEquipe();
+      allow delete: if false;
+    }
+
+    match /config/{doc} {
+      allow read: if true;
+      allow write: if daEquipe();
+    }
+
+    match /equipe/{email} {
+      allow read: if (emailLogado() && request.auth.token.email.lower() == email) || ehAdmin();
+      allow create, update: if ehAdmin()
+                    && email == email.lower()
+                    && request.resource.data.keys().hasOnly(['nome','papel','incluido_por','incluido_em'])
+                    && request.resource.data.nome is string && request.resource.data.nome.size() < 80
+                    && request.resource.data.papel in ['atendente','admin'];
+      allow delete: if ehAdmin() && email != request.auth.token.email.lower();
+    }
+  }
+}

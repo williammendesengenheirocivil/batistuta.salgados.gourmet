@@ -63,6 +63,7 @@ nav{display:flex;gap:24px;margin-left:auto;font-weight:600;font-size:16px}nav a{
 .tile figcaption{position:absolute;left:12px;bottom:12px;background:#fff;color:var(--ink);font-weight:800;font-size:15px;padding:6px 12px;border-radius:999px}
 .tile:nth-child(2) figcaption{background:var(--green);color:#fff}.tile:nth-child(3) figcaption{background:var(--red);color:#fff}
 </style>
+<div class="closed" id="closed" hidden>A loja não está recebendo pedidos pelo site neste momento. Fale com a gente pelo WhatsApp.</div>
 <section class="band" id="topo">
  <div class="wrap hero">
   <div>
@@ -265,6 +266,7 @@ input.f,textarea.f{width:100%;font:18px Archivo,sans-serif;padding:14px 16px;bor
 .done .recap{text-align:left}
 .dbtn{display:grid;gap:10px;margin-top:18px}
 .err{color:var(--red);font-weight:700;font-size:16px;min-height:22px;margin-top:10px}
+.closed{background:var(--red);color:#fff;text-align:center;font-weight:800;padding:12px 18px;font-size:17px}
 .toast{position:fixed;left:50%;bottom:100px;transform:translate(-50%,200px);background:var(--green);color:#fff;padding:14px 22px;border-radius:14px;font-weight:800;z-index:60;transition:transform .3s;font-size:17px}
 .toast.show{transform:translate(-50%,0)}
 </style>
@@ -281,6 +283,7 @@ input.f,textarea.f{width:100%;font:18px Archivo,sans-serif;padding:14px 16px;bor
    <div data-v="menu">
     <h3 id="wTitle">O que você vai querer?</h3>
     <p class="sub">Toque em uma opção. Depois você pode voltar e escolher mais coisas.</p>
+    <div class="warn on" id="wClosed" hidden style="margin:0 0 14px">A loja não está recebendo pedidos pelo site neste momento. Você pode montar o pedido e falar com a gente pelo WhatsApp.</div>
     <div class="cards">
      <button class="card" data-go="combo" type="button"><img src="mix.jpg" alt=""><span><b>Combo</b><small>De 25 a 100 salgados. Você escolhe os sabores.</small><span class="tag">Mais econômico</span></span><span class="arr" aria-hidden="true">›</span></button>
      <button class="card" data-go="u" type="button"><img src="coxinha.jpg" alt=""><span><b>Salgados avulsos</b><small>Escolha quantos quiser de cada sabor, por unidade.</small></span><span class="arr" aria-hidden="true">›</span></button>
@@ -336,6 +339,7 @@ input.f,textarea.f{width:100%;font:18px Archivo,sans-serif;padding:14px 16px;bor
    <div data-v="data" hidden>
     <h3>Seus dados</h3>
     <label for="fName">Seu nome</label><input class="f" id="fName" autocomplete="name">
+    <label for="fTel">Seu WhatsApp com DDD</label><input class="f" id="fTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(14) 99999-9999">
     <div id="addrBox"><label for="fAddr">Endereço de entrega</label><input class="f" id="fAddr" autocomplete="street-address" placeholder="Rua e número, bairro">
      <button class="tl" id="geo" type="button" style="margin-top:10px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>Usar minha localização atual</button>
      <div class="geomsg" id="geoMsg"></div>
@@ -367,29 +371,33 @@ input.f,textarea.f{width:100%;font:18px Archivo,sans-serif;padding:14px 16px;bor
 </div>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="config.js"></script>
+<script src="dados.js"></script>
 <script>
 {
 const WA='5514997955550';
-const units=[
- {id:'bq',n:'Bolinha de queijo',p:1.6,t:'frito'},{id:'cf',n:'Coxinha de frango',p:1.6,t:'frito'},{id:'cc',n:'Coxinha de carne',p:1.6,t:'frito'},
- {id:'kb',n:'Kibe',p:1.6,t:'frito'},{id:'rpq',n:'Risole de presunto e queijo',p:1.6,t:'frito'},
- {id:'rm',n:'Risole de milho',p:1.6,t:'frito'},{id:'rp',n:'Risole de palmito',p:1.6,t:'frito'},
- {id:'ef',n:'Empada de frango',p:1.8,t:'assado'},{id:'ep',n:'Empada de palmito',p:1.8,t:'assado'},
- {id:'ec',n:'Esfirra de carne',p:1.8,t:'assado'},{id:'efr',n:'Esfirra de frango',p:1.8,t:'assado'},
- {id:'enc',n:'Enroladinho de calabresa',p:1.8,t:'assado'},{id:'enpq',n:'Enroladinho de presunto e queijo',p:1.8,t:'assado'}];
-// Bandejas congeladas: preço = quantidade × preço da unidade (frito R$ 1,60, assado R$ 1,80)
-const UNIT={frito:1.6,assado:1.8};
-const frozen=[
- {id:'zbq',n:'Bolinha de queijo',u:15,t:'frito'},{id:'zcc',n:'Coxinha de carne',u:15,t:'frito'},{id:'zcf',n:'Coxinha de frango',u:15,t:'frito'},
- {id:'zef',n:'Empada de frango',u:12,t:'assado'},
- {id:'zep',n:'Empada de palmito',u:12,t:'assado'},{id:'zec',n:'Esfirra de carne',u:9,t:'assado'},{id:'zenc',n:'Enroladinho de calabresa',u:10,t:'assado'},
- {id:'zenpq',n:'Enroladinho de presunto e queijo',u:10,t:'assado'},{id:'zkb',n:'Kibe',u:12,t:'frito'},{id:'zrpq',n:'Risole de presunto e queijo',u:12,t:'frito'},
- {id:'zrm',n:'Risole de milho',u:12,t:'frito'},{id:'zrp',n:'Risole de palmito',u:12,t:'frito'}].map(f=>({...f,p:Math.round(f.u*UNIT[f.t]*100)/100}));
-const combos={frito:{25:38.99,50:73.99,60:87.99,80:115.99,100:140.99},assado:{25:43.99,50:83.99,60:99.99,80:129.99,100:159.99}};
 const SIZES=[25,50,60,80,100];
+const PADRAO=window.BATISTUTA_PADRAO, CFG=window.BATISTUTA_CONFIG||{};
+const FB=CFG.firebase||{};const DB=!!(FB.apiKey&&FB.projectId);
+let units,frozen,combos,UNIT,byU,byF,TIERS,ZONE,lojaAberta=true;
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const $=id=>document.getElementById(id);
-const byU=Object.fromEntries(units.map(u=>[u.id,u])), byF=Object.fromEntries(frozen.map(f=>[f.id,f]));
+// aplica o cardápio (padrão ou o salvo no painel), limpando valores estranhos
+function applyCfg(c){
+ const clean=x=>String(x??'').replace(/[<>&"'`]/g,'').trim().slice(0,60);
+ const okT=t=>t==='assado'?'assado':'frito';
+ const n2=(x,d)=>{const n=+x;return Number.isFinite(n)&&n>=0?n:d};
+ UNIT={frito:n2(c.unidadeBandeja&&c.unidadeBandeja.frito,1.6),assado:n2(c.unidadeBandeja&&c.unidadeBandeja.assado,1.8)};
+ units=(Array.isArray(c.avulsos)?c.avulsos:PADRAO.avulsos).map(u=>({id:clean(u.id),n:clean(u.n),p:n2(u.p,0),t:okT(u.t),ativo:u.ativo!==false})).filter(u=>u.id&&u.n);
+ frozen=(Array.isArray(c.bandejas)?c.bandejas:PADRAO.bandejas).map(f=>({id:clean(f.id),n:clean(f.n),u:Math.max(1,Math.round(n2(f.u,1))),t:okT(f.t),ativo:f.ativo!==false})).filter(f=>f.id&&f.n).map(f=>({...f,p:Math.round(f.u*UNIT[f.t]*100)/100}));
+ combos={frito:{},assado:{}};for(const t of ['frito','assado'])for(const z of SIZES)combos[t][z]=n2(c.combos&&c.combos[t]&&c.combos[t][z],PADRAO.combos[t][z]);
+ byU=Object.fromEntries(units.map(u=>[u.id,u]));byF=Object.fromEntries(frozen.map(f=>[f.id,f]));
+ const tx=c.taxas||{};
+ TIERS=(Array.isArray(tx.faixas)?tx.faixas:PADRAO.taxas.faixas).map(x=>Array.isArray(x)?x:[x&&x.ate,x&&x.taxa]).map(x=>[n2(x[0],0),n2(x[1],0)]).filter(x=>x[0]>0).sort((a,b)=>a[0]-b[0]);
+ ZONE={...PADRAO.taxas.zona,...(tx.zona||{})};ZONE.val=n2(ZONE.val,PADRAO.taxas.zona.val);
+ lojaAberta=c.lojaAberta!==false;
+}
+applyCfg(PADRAO);
 const TR='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
 const num=v=>{const n=parseInt(v,10);return Number.isFinite(n)&&n>0?n:0};
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2000)}
@@ -419,9 +427,13 @@ function changed(){
 }
 
 // ---- página: tabela de combos e listas
+function renderMenu(){
 $('ctab').innerHTML=SIZES.map(s=>`<tr><td>${s} salgados</td><td>${brl(combos.frito[s])}</td><td>${brl(combos.assado[s])}</td></tr>`).join('');
-$('ulist').innerHTML=units.map(u=>`<div class="row"><span>${u.n}<small>${u.t==='frito'?'Frito':'Assado'}</small></span><span class="pr">${brl(u.p)}</span><button class="pick" type="button" data-pick="u:${u.id}" aria-label="Pedir ${u.n}">Pedir</button></div>`).join('');
-$('flist').innerHTML=frozen.map(f=>`<div class="row"><span>${f.n}<small>${f.u} unidades</small></span><span class="pr">${brl(f.p)}</span><button class="pick" type="button" data-pick="f:${f.id}" aria-label="Pedir bandeja de ${f.n}">Pedir</button></div>`).join('');
+$('ulist').innerHTML=units.filter(u=>u.ativo).map(u=>`<div class="row"><span>${u.n}<small>${u.t==='frito'?'Frito':'Assado'}</small></span><span class="pr">${brl(u.p)}</span><button class="pick" type="button" data-pick="u:${u.id}" aria-label="Pedir ${u.n}">Pedir</button></div>`).join('');
+$('flist').innerHTML=frozen.filter(f=>f.ativo).map(f=>`<div class="row"><span>${f.n}<small>${f.u} unidades</small></span><span class="pr">${brl(f.p)}</span><button class="pick" type="button" data-pick="f:${f.id}" aria-label="Pedir bandeja de ${f.n}">Pedir</button></div>`).join('');
+ $('closed').hidden=lojaAberta;$('wClosed').hidden=lojaAberta;
+}
+renderMenu();
 
 // ---- janela passo a passo
 let view='menu';
@@ -469,10 +481,10 @@ let cType='frito',cSize=50,mix={};
 function sizes(){$('sizes').innerHTML=SIZES.map(s=>`<button class="card" type="button" data-size="${s}"><b>${s}</b><small>salgados</small><small>Fritos ${brl(combos.frito[s])}<br>Assados ${brl(combos.assado[s])}</small></button>`).join('')}
 function types(){
  $('ctTitle').textContent=`Combo de ${cSize}: fritos ou assados?`;
- const ex=t=>units.filter(u=>u.t===t).map(u=>u.n.replace(/ de .*/,'')).filter((v,i,a)=>a.indexOf(v)===i).join(', ');
+ const ex=t=>units.filter(u=>u.t===t&&u.ativo).map(u=>u.n.replace(/ de .*/,'')).filter((v,i,a)=>a.indexOf(v)===i).join(', ');
  $('types').innerHTML=['frito','assado'].map(t=>`<button class="card" type="button" data-type="${t}"><b>${t==='frito'?'Fritos':'Assados'}</b><small>${ex(t)}</small><small style="color:var(--ink);font-weight:800;font-size:20px;margin-top:6px">${brl(combos[t][cSize])}</small></button>`).join('');
 }
-const flavors=()=>units.filter(u=>u.t===cType);
+const flavors=()=>units.filter(u=>u.t===cType&&u.ativo);
 const picked=()=>Object.values(mix).reduce((a,b)=>a+b,0);
 function combo(){
  $('cfTitle').textContent=`Combo de ${cSize} ${cType==='frito'?'fritos':'assados'}: escolha os sabores`;
@@ -510,7 +522,7 @@ function addCombo(){
 
 // ---- avulsos e congelados dentro da janela
 function rows(kind){
- const list=kind==='u'?units:frozen;
+ const list=(kind==='u'?units:frozen).filter(x=>x.ativo);
  $(kind==='u'?'wu':'wf').innerHTML=list.map(it=>{const q=qtyOf(kind,it.id);return `<div class="fl"><span>${it.n}<small style="display:block;color:var(--mut);font-weight:400;font-size:15px">${brl(it.p)}${kind==='f'?` · ${it.u} unidades`:` · ${it.t}`}</small></span><button class="q" type="button" data-d="${kind}:${it.id}" ${q?'':'disabled'} aria-label="Menos ${it.n}">−</button><input class="num" type="number" inputmode="numeric" min="0" value="${q}" data-qi="${kind}:${it.id}" aria-label="Quantidade de ${it.n}"><button class="q p" type="button" data-a="${kind}:${it.id}" aria-label="Mais ${it.n}">+</button>${q?`<button class="trash" type="button" data-z="${kind}:${it.id}" aria-label="Zerar ${it.n}">${TR}</button>`:'<span class="tsp"></span>'}</div>`}).join('');
 }
 
@@ -601,7 +613,7 @@ function code(){
 function message(){
  const L=[],sep='━━━━━━━━━━━━━━';
  L.push(`*PEDIDO ${code()}*`,'Batistuta Salgados Gourmet',sep);
- L.push(`*Cliente:* ${v('fName')}`);
+ L.push(`*Cliente:* ${v('fName')}`);if(v('fTel'))L.push(`*WhatsApp:* ${v('fTel')}`);
  if(sel.d&&sel.t)L.push(`*${mode==='del'?'Entrega':'Retirada'}:* ${fmtDay(sel.d)} às ${sel.t}`);
  if(mode==='del'){L.push(`*Endereço:* ${v('fAddr')||'(localização pelo mapa)'}`);if(geo||v('fAddr'))L.push(`*Mapa:* ${mapsUrl()}`)}
  else L.push('*Retira na loja*');
@@ -625,9 +637,7 @@ let geo=null,mapT;
 // Taxa de entrega por distância (ajuste aqui)
 const SHOP={lat:-22.2212644,lng:-49.9784831}; // Rua Ernesto Javurek, 105
 const ROAD=1.3; // linha reta x 1,3 ≈ caminho pelas ruas
-const TIERS=[[2,8],[4,10],[6,12],[8,14]]; // [até km, R$]; acima do último: a combinar
-// Região de Padre Nóbrega (Maracá I e II, Montana e arredores): taxa fixa
-const ZONE={val:15,center:{lat:-22.160,lng:-50.012},raio:3,nomes:['maraca','montana','padre nobrega']};
+// faixas de distância (TIERS) e região de taxa fixa (ZONE) vêm do cardápio: dados.js ou painel
 let fee={st:'idle'},feeT,feeSeq=0;
 const kmBetween=(a,b)=>{const r=x=>x*Math.PI/180,dp=r(b.lat-a.lat),dl=r(b.lng-a.lng),h=Math.sin(dp/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dl/2)**2;return 2*6371*Math.asin(Math.sqrt(h))};
 function feeFrom(pt){if(kmBetween(ZONE.center,pt)<=ZONE.raio){fee={st:'ok',km:0,val:ZONE.val};feeShow();return}const km=kmBetween(SHOP,pt)*ROAD;const t=TIERS.find(x=>km<=x[0]);fee=t?{st:'ok',km,val:t[1]}:{st:'far',km};feeShow()}
@@ -703,12 +713,13 @@ function recap(){
  $('recap').textContent=`Pedido ${code()}\nResumo: ${count()} ${count()===1?'item':'itens'} · ${brl(total())}${tx}\n${mode==='del'?'Entrega':'Retirada'}: ${sel.d?fmtDay(sel.d):''} às ${sel.t||''}`;
  $('send').href=`https://wa.me/${WA}?text=${encodeURIComponent(message())}`;
 }
-['fName','fAddr','fNote'].forEach(id=>$(id).addEventListener('input',()=>{$('err').textContent='';recap()}));
+['fName','fTel','fAddr','fNote'].forEach(id=>$(id).addEventListener('input',()=>{$('err').textContent='';recap()}));
 $('send').addEventListener('click',e=>{
- let m='';if(!cart.length)m='Seu pedido está vazio.';else if(!sel.d||!sel.t)m='Volte e escolha o dia e o horário.';
- else if(!v('fName'))m='Escreva seu nome.';else if(mode==='del'&&!v('fAddr')&&!geo)m='Escreva o endereço de entrega ou use sua localização.';
+ let m='';if(!lojaAberta)m='A loja não está recebendo pedidos pelo site agora. Fale com a gente pelo WhatsApp.';else if(!cart.length)m='Seu pedido está vazio.';else if(!sel.d||!sel.t)m='Volte e escolha o dia e o horário.';
+ else if(!v('fName'))m='Escreva seu nome.';else if(v('fTel').replace(/\D/g,'').length<10)m='Escreva seu WhatsApp com DDD.';else if(mode==='del'&&!v('fAddr')&&!geo)m='Escreva o endereço de entrega ou use sua localização.';
  if(m){e.preventDefault();$('err').textContent=m;return}
  recap();
+ salvarPedido();
  const href=$('send').href,c=code(),rc=$('recap').textContent.replace(/^Pedido .*\n/,'');
  setTimeout(()=>{
   $('dCode').textContent=c;$('dRecap').textContent=rc;$('dWa').href=href;
@@ -717,6 +728,50 @@ $('send').addEventListener('click',e=>{
 });
 $('dNew').onclick=()=>go('menu');
 $('dClose').onclick=close;
+// ---- banco de dados (Firebase Firestore, pela API REST): grava o pedido e lê o cardápio salvo no painel
+const FS=()=>`https://firestore.googleapis.com/v1/projects/${encodeURIComponent(FB.projectId)}/databases/(default)/documents/`;
+function toFS(v){
+ if(v===null||v===undefined)return{nullValue:null};
+ if(typeof v==='boolean')return{booleanValue:v};
+ if(typeof v==='number')return Number.isInteger(v)?{integerValue:String(v)}:{doubleValue:v};
+ if(typeof v==='string')return{stringValue:v};
+ if(Array.isArray(v))return{arrayValue:{values:v.map(toFS)}};
+ const f={};for(const k in v)if(v[k]!==undefined)f[k]=toFS(v[k]);return{mapValue:{fields:f}};
+}
+function fromFS(x){
+ if(!x)return null;
+ if('nullValue' in x)return null;if('booleanValue' in x)return x.booleanValue;
+ if('integerValue' in x)return +x.integerValue;if('doubleValue' in x)return +x.doubleValue;
+ if('stringValue' in x)return x.stringValue;if('timestampValue' in x)return x.timestampValue;
+ if('arrayValue' in x)return (x.arrayValue.values||[]).map(fromFS);
+ if('mapValue' in x){const o={},f=x.mapValue.fields||{};for(const k in f)o[k]=fromFS(f[k]);return o}
+ return null;
+}
+function salvarPedido(){
+ if(!DB)return;
+ const itens=cart.map(l=>({tipo:l.kind==='c'?'combo':l.kind==='u'?'avulso':'bandeja',nome:lineName(l),qtd:l.qty,preco:linePrice(l),total:Math.round(l.qty*linePrice(l)*100)/100,
+  frito:l.kind==='c'?l.type==='frito':(l.kind==='u'?byU[l.id].t==='frito':byF[l.id].t==='frito'),
+  unidades:l.kind==='c'?l.size:l.kind==='f'?byF[l.id].u:1,
+  sabores:l.kind==='c'?Object.entries(l.mix).map(([id,q])=>({nome:byU[id].n,qtd:q,frito:byU[id].t==='frito'})):undefined}));
+ const sub=Math.round(total()*100)/100,tx=mode==='del'&&fee.st==='ok'?fee.val:(mode==='del'?null:0);
+ const body={codigo:code(),cliente:v('fName'),telefone:v('fTel')||null,modo:mode==='del'?'entrega':'retirada',endereco:mode==='del'?(v('fAddr')||'(localização pelo mapa)'):null,
+  mapa_url:mode==='del'&&(geo||v('fAddr'))?mapsUrl():null,lat:geo?geo.lat:null,lng:geo?geo.lng:null,dia:sel.d,hora:sel.t,itens,subtotal:sub,taxa:tx,total:Math.round((sub+(tx||0))*100)/100,obs:v('fNote')||null,status:'novo'};
+ body.criado_em=new Date().toISOString();const f={};for(const k in body)if(body[k]!==undefined)f[k]=toFS(body[k]);
+ fetch(FS()+'pedidos?key='+encodeURIComponent(FB.apiKey),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:f}),keepalive:true}).catch(()=>{});
+}
+async function carregarCardapio(){
+ if(!DB)return;
+ try{
+  const r=await fetch(FS()+'config/cardapio?key='+encodeURIComponent(FB.apiKey));if(!r.ok)return;
+  const j=await r.json();const val=fromFS({mapValue:{fields:j.fields||{}}});if(!val||!Object.keys(val).length)return;
+  applyCfg({...PADRAO,...val});renderMenu();
+  const antes=cart.length;
+  cart=cart.filter(l=>l.kind==='c'?(combos[l.type][l.size]&&Object.keys(l.mix).every(id=>byU[id]&&byU[id].ativo)):l.kind==='u'?(byU[l.id]&&byU[l.id].ativo):(byF[l.id]&&byF[l.id].ativo));
+  if(cart.length<antes)toast('Alguns itens esgotaram e saíram do pedido');
+  changed();
+ }catch(e){}
+}
+carregarCardapio();
 const hi=`https://wa.me/${WA}?text=${encodeURIComponent('Olá! Vim pelo site da Batistuta Salgados Gourmet.')}`;$('heroWa').href=$('footWa').href=hi;
 changed();
 }
