@@ -258,7 +258,7 @@ const LABEL={novo:'Novo',confirmado:'Confirmado',producao:'Em produção',saiu:'
 let redirErr=null,fdb=null,fauth=null,user=null,pedidos=[],cardapio=null;
 const demoKey='batistuta-demo-pedidos',demoCfg='batistuta-demo-cardapio',demoEq='batistuta-demo-equipe';
 // Administradores fixos (também estão no firestore.rules). Não podem ser removidos pelo painel.
-const ADMINS=['taniamarcia.mendes15@gmail.com'];
+const ADMINS=['taniamarcia.mendes15@gmail.com','williammendes.engenheirocivil@gmail.com'];
 let souAdmin=false;
 function seed(){
  const h=dkey(new Date()),am=dkey(addDays(new Date(),1)),now=Date.now(),iso=m=>new Date(now-m*60000).toISOString();
@@ -519,7 +519,7 @@ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
 // ---------- equipe (só administradores)
 async function renderEquipe(){
  let l=[];try{l=await store.getEquipe()}catch(e){$('eqLista').innerHTML='<tr><td colspan="4">Não foi possível carregar a equipe.</td></tr>';return}
- const fixos=ADMINS.filter(a=>!l.some(x=>x.email===a)).map(a=>({email:a,nome:a.startsWith('taniamarcia')?'Tania Márcia':'',papel:'admin'}));
+ const fixos=ADMINS.filter(a=>!l.some(x=>x.email===a)).map(a=>({email:a,nome:a.startsWith('taniamarcia')?'Tania Márcia':a.startsWith('williammendes')?'William':'',papel:'admin'}));
  const eu=(user&&user.email||'').toLowerCase();
  $('eqLista').innerHTML=[...fixos,...l].sort((a,b)=>(a.papel==='admin'?0:1)-(b.papel==='admin'?0:1)||a.email.localeCompare(b.email)).map(m=>{
   const fixo=ADMINS.includes(m.email);
