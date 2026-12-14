@@ -45,6 +45,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .lcard form{display:grid;gap:10px;margin-top:10px}.lcard label{font-weight:700;font-size:14px}
 .lcard input{height:48px;border:1px solid #d6d6d6;border-radius:12px;padding:0 14px;font-size:16px}
 .lerr{color:var(--red);font-weight:700;font-size:14px;text-align:center}.lerr:empty{display:none}
+.linst{min-height:48px;border-radius:12px;border:2px solid var(--gold);background:#fff;font-weight:800;font-size:16px;cursor:pointer}.linsti{margin:0;font-size:14px;line-height:1.4;color:#444}
 .lnote{background:#fdf3dc;color:#5c4510;border-radius:12px;padding:10px 12px;font-size:13px}
 .who img{width:32px;height:32px;border-radius:50%;vertical-align:middle;margin-right:8px}
 </style>
@@ -56,6 +57,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   <div class="lnote" id="lDemo" hidden>Demonstração: qualquer forma de entrar abre o painel com pedidos de exemplo.</div>
   <button class="gbtn" type="button" id="gLogin"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Entrar com Google</button>
   <div class="lerr" id="lErr" role="alert"></div>
+  <button type="button" class="linst" data-inst hidden>📲 Instalar o app do painel</button><p class="linsti" data-instios hidden></p>
   <div class="or">ou</div>
   <details>
    <summary>Entrar com e-mail e senha</summary>
@@ -80,7 +82,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .side .who button{all:unset;cursor:pointer;color:var(--gold);font-weight:800}
 .main{flex:999 1 560px;padding:20px 22px 40px}
 .demo{background:#fdf3dc;color:#5c4510;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:14px}
-@media(max-width:760px){.side{max-width:none;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px}.side .brand{padding:0 10px;flex-basis:100%}.side>button{flex:1 1 auto;justify-content:center;text-align:center}.side .who{margin:0;flex-basis:100%;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:8px 12px}.side .who>span:first-child{flex-basis:100%}#instIOS{flex-basis:100%}}
+@media(max-width:760px){.side{max-width:none;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px}.side .brand{padding:0 10px;flex-basis:100%}.side>button{flex:1 1 auto;justify-content:center;text-align:center}.side .who{margin:0;flex-basis:100%;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:8px 12px}.side .who>span:first-child{flex-basis:100%}.who [data-instios]{flex-basis:100%}}
 </style>
 <div class="app" id="app" hidden>
  <nav class="side" aria-label="Menu do painel">
@@ -88,7 +90,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   <button type="button" data-tab="pedidos" aria-current="page">Pedidos <span class="badge" id="nNovos" hidden>0</span></button>
   <button type="button" data-tab="cardapio">Cardápio e taxas</button>
   <button type="button" data-tab="equipe" id="navEquipe" hidden>Equipe</button>
-  <div class="who"><span id="whoTxt"></span><label style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" id="som" checked> Som de aviso</label><label id="acesaL" style="display:flex;gap:8px;align-items:center;cursor:pointer" hidden><input type="checkbox" id="acesa" checked> Manter tela acesa</label><button type="button" id="inst" hidden>📲 Instalar app</button><span id="instIOS" hidden style="font-size:12px;line-height:1.35">No iPhone: toque no botão <b>Compartilhar</b> (o quadrado com a setinha para cima) na barra do Safari e depois em <b>Adicionar à Tela de Início</b>.</span><button type="button" id="sair">Sair</button></div>
+  <div class="who"><span id="whoTxt"></span><label style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" id="som" checked> Som de aviso</label><label id="acesaL" style="display:flex;gap:8px;align-items:center;cursor:pointer" hidden><input type="checkbox" id="acesa" checked> Manter tela acesa</label><button type="button" data-inst hidden>📲 Instalar app</button><span data-instios hidden style="font-size:12px;line-height:1.35"></span><button type="button" id="sair">Sair</button></div>
  </nav>
  <main class="main">
   <div class="demo" id="demoNote" hidden><b>Modo demonstração:</b> os pedidos abaixo são de exemplo e ficam só neste navegador. Para usar de verdade, preencha o arquivo <code>config.js</code> com os dados do Firebase.</div>
@@ -548,11 +550,20 @@ $('eqForm').onsubmit=async e=>{
 // ---- app no celular (PWA)
 let instEvt=null;
 const ehIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const ehCel=ehIOS||/android|mobile/i.test(navigator.userAgent);
 const instalado=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;$('inst').hidden=false});
-addEventListener('appinstalled',()=>{$('inst').hidden=true;$('instIOS').hidden=true;instEvt=null});
-if(ehIOS&&!instalado())$('inst').hidden=false;
-$('inst').onclick=async()=>{if(instEvt){instEvt.prompt();try{await instEvt.userChoice}catch(e){}instEvt=null;$('inst').hidden=true}else $('instIOS').hidden=!$('instIOS').hidden};
+const instB=[...document.querySelectorAll('[data-inst]')],instT=[...document.querySelectorAll('[data-instios]')];
+const DICA_IOS='No iPhone: toque no botão <b>Compartilhar</b> (o quadrado com a setinha para cima) e depois em <b>Adicionar à Tela de Início</b>.';
+const DICA_AND='No Android: toque no menu <b>⋮</b> (três pontinhos, no canto de cima do Chrome) e depois em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.';
+instT.forEach(t=>t.innerHTML=ehIOS?DICA_IOS:DICA_AND);
+const mostraInst=()=>instB.forEach(b=>b.hidden=instalado()||!(instEvt||ehCel));
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;mostraInst()});
+addEventListener('appinstalled',()=>{instEvt=null;instB.forEach(b=>b.hidden=true);instT.forEach(t=>t.hidden=true)});
+mostraInst();
+instB.forEach((b,i)=>b.onclick=async()=>{
+ if(instEvt){const ev=instEvt;instEvt=null;ev.prompt();try{const r=await ev.userChoice;if(r&&r.outcome==='accepted'){instB.forEach(x=>x.hidden=true);return}}catch(e){}mostraInst();return}
+ instT[i].hidden=!instT[i].hidden;
+});
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 // manter a tela acesa enquanto o painel está aberto (para ouvir o aviso de pedido novo)
 let wakeL=null;

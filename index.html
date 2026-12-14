@@ -759,13 +759,20 @@ $('dClose').onclick=close;
 // ---- app no celular (PWA)
 let instEvt=null;
 const ehIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const ehCel=ehIOS||/android|mobile/i.test(navigator.userAgent);
 const instalado=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const instB=[...document.querySelectorAll('[data-inst]')],instT=[...document.querySelectorAll('[data-instios]')];
-const mostraInst=m=>instB.forEach(b=>b.hidden=!m);
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;mostraInst(true)});
-addEventListener('appinstalled',()=>{mostraInst(false);instT.forEach(t=>t.hidden=true);instEvt=null});
-if(ehIOS&&!instalado())mostraInst(true);
-instB.forEach((b,i)=>b.onclick=async()=>{if(instEvt){instEvt.prompt();try{await instEvt.userChoice}catch(e){}instEvt=null;mostraInst(false)}else instT[i].hidden=!instT[i].hidden});
+const DICA_IOS='No iPhone: toque no botão <b>Compartilhar</b> (o quadrado com a setinha para cima) e depois em <b>Adicionar à Tela de Início</b>.';
+const DICA_AND='No Android: toque no menu <b>⋮</b> (três pontinhos, no canto de cima do Chrome) e depois em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.';
+instT.forEach(t=>t.innerHTML=ehIOS?DICA_IOS:DICA_AND);
+const mostraInst=()=>instB.forEach(b=>b.hidden=instalado()||!(instEvt||ehCel));
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;mostraInst()});
+addEventListener('appinstalled',()=>{instEvt=null;instB.forEach(b=>b.hidden=true);instT.forEach(t=>t.hidden=true)});
+mostraInst();
+instB.forEach((b,i)=>b.onclick=async()=>{
+ if(instEvt){const ev=instEvt;instEvt=null;ev.prompt();try{const r=await ev.userChoice;if(r&&r.outcome==='accepted'){instB.forEach(x=>x.hidden=true);return}}catch(e){}mostraInst();return}
+ instT[i].hidden=!instT[i].hidden;
+});
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 // ---- banco de dados (Firebase Firestore, pela API REST): grava o pedido e lê o cardápio salvo no painel
 const FS=()=>`https://firestore.googleapis.com/v1/projects/${encodeURIComponent(FB.projectId)}/databases/(default)/documents/`;
