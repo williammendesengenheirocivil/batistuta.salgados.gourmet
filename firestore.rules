@@ -32,13 +32,17 @@ service cloud.firestore {
     }
 
     match /pedidos/{id} {
-      allow create: if request.resource.data.keys().hasOnly(['codigo','criado_em','status','cliente','telefone','modo','endereco','mapa_url','lat','lng','dia','hora','itens','subtotal','taxa','total','obs','historico'])
+      allow create: if request.resource.data.keys().hasOnly(['codigo','criado_em','status','cliente','telefone','modo','endereco','mapa_url','lat','lng','dia','hora','itens','subtotal','taxa','total','obs','pagamento','historico'])
                     && request.resource.data.status == 'novo'
                     && request.resource.data.codigo is string && request.resource.data.codigo.size() < 30
                     && request.resource.data.cliente is string && request.resource.data.cliente.size() > 0 && request.resource.data.cliente.size() < 120
                     && request.resource.data.modo in ['entrega','retirada']
                     && request.resource.data.itens is list && request.resource.data.itens.size() > 0 && request.resource.data.itens.size() < 60
-                    && request.resource.data.total is number;
+                    && request.resource.data.total is number
+                    && (!('pagamento' in request.resource.data) || request.resource.data.pagamento == null
+                        || (request.resource.data.pagamento is map
+                            && request.resource.data.pagamento.keys().hasOnly(['forma','troco'])
+                            && request.resource.data.pagamento.forma in ['pix','dinheiro','credito','debito']));
       allow read, update: if daEquipe();
       allow delete: if false;
     }

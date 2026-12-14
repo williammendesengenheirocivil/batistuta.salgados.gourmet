@@ -6,6 +6,12 @@
 <title>Batistuta Salgados Gourmet</title>
 <meta name="claude:search" content="Site com fotos dos salgados da Batistuta Salgados Gourmet, com tabela de combos de 25 a 100 salgados fritos ou assados, cardápio por unidade, bandejas de congelados e um pedido passo a passo em letras grandes: escolher, conferir, marcar dia e horário e enviar pelo WhatsApp. Visual branco e limpo com detalhes em dourado, verde e vermelho. Site de salgaderia, delivery de salgados e encomenda para festa.">
 <link rel="icon" href="logo.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Batistuta">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
@@ -170,7 +176,8 @@ footer .logo{color:#fff}
 </section>
 <footer>
   <a class="logo flogo" href="#topo"><img src="logo.png" alt="Batistuta Salgados Gourmet" loading="lazy"></a>
-  <span>Pix e cartões · Entrega em domicílio (sujeita a taxa)</span>
+  <span>Pix, dinheiro e cartões · Entrega em domicílio (sujeita a taxa)</span>
+  <div class="instw"><button type="button" id="inst" class="instb" hidden>📲 Instalar o app da Batistuta</button><p id="instIOS" class="instios" hidden>No iPhone: toque no botão <b>Compartilhar</b> (o quadrado com a setinha para cima) na barra do Safari e depois em <b>Adicionar à Tela de Início</b>.</p></div>
   <div class="soc">
    <a id="footWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.6 19z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z" fill="currentColor" stroke="none"/></svg></a>
    <a href="https://www.instagram.com/batistutasalgados/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
@@ -235,6 +242,9 @@ footer .logo{color:#fff}
 .mode{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
 .mode button{min-height:58px;border-radius:14px;border:2px solid var(--line);background:#fff;font:800 18px Archivo,sans-serif;cursor:pointer;color:var(--ink)}
 .mode button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.instw{flex-basis:100%;text-align:center}.instb{min-height:52px;padding:0 22px;border-radius:999px;border:2px solid var(--gold,#c9a24a);background:#fff;color:#111;font:800 17px Archivo,sans-serif;cursor:pointer}.instios{max-width:420px;margin:10px auto 0;font-size:16px;line-height:1.4}
+.mode.pay{margin:4px 0 8px}.mode.pay button{font-size:17px;min-height:58px;padding:6px}
+.payhint{margin:0 0 14px;color:#555;font-size:16px}
 .lbl{font-size:17px;font-weight:800;margin:18px 0 8px}
 .cal{border:2px solid var(--line);border-radius:16px;padding:10px}
 .calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.calh b{text-transform:capitalize;font-size:19px}
@@ -347,6 +357,10 @@ input.f,textarea.f{width:100%;font:18px Archivo,sans-serif;padding:14px 16px;bor
       <p>Confira se o ponto no mapa está certo. Se não estiver, ajuste o endereço. <a id="mapLink" href="#" target="_blank" rel="noopener">Abrir no Google Maps</a></p></div>
      <div class="fee" id="feeBox" hidden></div>
     </div>
+    <label id="payLbl">Como vai pagar?</label>
+    <div class="mode pay" role="group" aria-labelledby="payLbl"><button type="button" data-pay="pix" aria-pressed="false">Pix</button><button type="button" data-pay="dinheiro" aria-pressed="false">Dinheiro</button><button type="button" data-pay="credito" aria-pressed="false">Cartão de crédito</button><button type="button" data-pay="debito" aria-pressed="false">Cartão de débito</button></div>
+    <p class="payhint" id="payHint"></p>
+    <div id="trocoBox" hidden><label for="fTroco">Precisa de troco? Para quanto?</label><input class="f" id="fTroco" inputmode="decimal" placeholder="Ex.: 100 (deixe vazio se não precisar)"></div>
     <label for="fNote">Observação (se quiser)</label><textarea class="f" id="fNote" rows="2"></textarea>
     <div class="recap" id="recap"></div>
    </div>
@@ -599,13 +613,22 @@ $('calPrev').onclick=()=>{calView.setMonth(calView.getMonth()-1);cal()};
 $('calNext').onclick=()=>{calView.setMonth(calView.getMonth()+1);cal()};
 $('calDays').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b||b.disabled)return;sel.d=b.dataset.day;sel.t=null;cal();$('slotLbl').scrollIntoView({block:'start',behavior:'smooth'})});
 $('slots').addEventListener('click',e=>{const b=e.target.closest('[data-slot]');if(!b||b.disabled)return;sel.t=b.dataset.slot;slots()});
-const setMode=m=>{mode=m;$('mDel').setAttribute('aria-pressed',m==='del');$('mPick').setAttribute('aria-pressed',m!=='del');$('addrBox').hidden=m!=='del';if(view==='data'){map();calcFee()}};
+const setMode=m=>{mode=m;try{payUI()}catch(e){}$('mDel').setAttribute('aria-pressed',m==='del');$('mPick').setAttribute('aria-pressed',m!=='del');$('addrBox').hidden=m!=='del';if(view==='data'){map();calcFee()}};
 $('mDel').onclick=()=>setMode('del');$('mPick').onclick=()=>setMode('pick');
 setInterval(()=>{if(view==='when'&&$('wz').classList.contains('on'))cal()},60000);
 
 // ---- seus dados e envio
 const v=id=>$(id).value.trim();
-let orderCode=null;
+let orderCode=null,pay=null;
+const PAY={pix:'Pix',dinheiro:'Dinheiro',credito:'Cartão de crédito',debito:'Cartão de débito'};
+const troco=()=>{const n=parseFloat(v('fTroco').replace(/[^\d,.]/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'));return n>0?Math.round(n*100)/100:null};
+function payUI(){
+ document.querySelectorAll('[data-pay]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pay===pay));
+ $('trocoBox').hidden=pay!=='dinheiro';
+ const onde=mode==='del'?'na entrega':'na retirada';
+ $('payHint').textContent=!pay?'':pay==='pix'?'Quando confirmarmos o pedido, enviamos a chave Pix pelo WhatsApp.':pay==='dinheiro'?`Pagamento em dinheiro ${onde}.`:`Pagamento com cartão ${onde}, na maquininha.`;
+}
+document.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>{pay=b.dataset.pay;$('err').textContent='';payUI();recap()});
 function code(){
  if(!orderCode){const A='ACDEFGHJKMNPQRTUVWXY34679',n=new Date();let r='';for(let i=0;i<3;i++)r+=A[Math.floor(Math.random()*A.length)];orderCode=`B-${pad(n.getDate())}${pad(n.getMonth()+1)}-${r}`}
  return orderCode;
@@ -630,6 +653,7 @@ function message(){
  L.push(`Subtotal: ${brl(total())}`);
  if(mode==='del')L.push(fee.st==='ok'?`Taxa de entrega: ${brl(fee.val)}`:'Taxa de entrega: *a combinar*');
  L.push(`*TOTAL: ${brl(total()+feeVal())}*${mode==='del'&&fee.st!=='ok'?' + entrega':''}`);
+ if(pay)L.push(`*Pagamento:* ${PAY[pay]}${pay==='dinheiro'?(troco()?` — troco para ${brl(troco())}`:' — sem troco'):''}`);
  if(v('fNote')){L.push(sep,`*Observação:* ${v('fNote')}`)}
  return L.join('\n');
 }
@@ -713,21 +737,33 @@ function recap(){
  $('recap').textContent=`Pedido ${code()}\nResumo: ${count()} ${count()===1?'item':'itens'} · ${brl(total())}${tx}\n${mode==='del'?'Entrega':'Retirada'}: ${sel.d?fmtDay(sel.d):''} às ${sel.t||''}`;
  $('send').href=`https://wa.me/${WA}?text=${encodeURIComponent(message())}`;
 }
-['fName','fTel','fAddr','fNote'].forEach(id=>$(id).addEventListener('input',()=>{$('err').textContent='';recap()}));
+['fName','fTel','fAddr','fNote','fTroco'].forEach(id=>$(id).addEventListener('input',()=>{$('err').textContent='';recap()}));
 $('send').addEventListener('click',e=>{
  let m='';if(!lojaAberta)m='A loja não está recebendo pedidos pelo site agora. Fale com a gente pelo WhatsApp.';else if(!cart.length)m='Seu pedido está vazio.';else if(!sel.d||!sel.t)m='Volte e escolha o dia e o horário.';
  else if(!v('fName'))m='Escreva seu nome.';else if(v('fTel').replace(/\D/g,'').length<10)m='Escreva seu WhatsApp com DDD.';else if(mode==='del'&&!v('fAddr')&&!geo)m='Escreva o endereço de entrega ou use sua localização.';
+ else if(!pay)m='Escolha como vai pagar.';
+ else if(pay==='dinheiro'&&troco()&&troco()<total()+feeVal())m='O valor para troco é menor que o total do pedido.';
  if(m){e.preventDefault();$('err').textContent=m;return}
  recap();
  salvarPedido();
  const href=$('send').href,c=code(),rc=$('recap').textContent.replace(/^Pedido .*\n/,'');
  setTimeout(()=>{
   $('dCode').textContent=c;$('dRecap').textContent=rc;$('dWa').href=href;
-  cart=[];orderCode=null;sel={d:null,t:null};geo=null;fee={st:'idle'};$('geoMsg').textContent='';$('fNote').value='';changed();go('done');
+  cart=[];orderCode=null;sel={d:null,t:null};geo=null;fee={st:'idle'};$('geoMsg').textContent='';$('fNote').value='';$('fTroco').value='';changed();go('done');
  },300);
 });
 $('dNew').onclick=()=>go('menu');
 $('dClose').onclick=close;
+
+// ---- app no celular (PWA)
+let instEvt=null;
+const ehIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const instalado=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;$('inst').hidden=false});
+addEventListener('appinstalled',()=>{$('inst').hidden=true;$('instIOS').hidden=true;instEvt=null});
+if(ehIOS&&!instalado())$('inst').hidden=false;
+$('inst').onclick=async()=>{if(instEvt){instEvt.prompt();try{await instEvt.userChoice}catch(e){}instEvt=null;$('inst').hidden=true}else $('instIOS').hidden=!$('instIOS').hidden};
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 // ---- banco de dados (Firebase Firestore, pela API REST): grava o pedido e lê o cardápio salvo no painel
 const FS=()=>`https://firestore.googleapis.com/v1/projects/${encodeURIComponent(FB.projectId)}/databases/(default)/documents/`;
 function toFS(v){
@@ -755,7 +791,7 @@ function salvarPedido(){
   sabores:l.kind==='c'?Object.entries(l.mix).map(([id,q])=>({nome:byU[id].n,qtd:q,frito:byU[id].t==='frito'})):undefined}));
  const sub=Math.round(total()*100)/100,tx=mode==='del'&&fee.st==='ok'?fee.val:(mode==='del'?null:0);
  const body={codigo:code(),cliente:v('fName'),telefone:v('fTel')||null,modo:mode==='del'?'entrega':'retirada',endereco:mode==='del'?(v('fAddr')||'(localização pelo mapa)'):null,
-  mapa_url:mode==='del'&&(geo||v('fAddr'))?mapsUrl():null,lat:geo?geo.lat:null,lng:geo?geo.lng:null,dia:sel.d,hora:sel.t,itens,subtotal:sub,taxa:tx,total:Math.round((sub+(tx||0))*100)/100,obs:v('fNote')||null,status:'novo'};
+  mapa_url:mode==='del'&&(geo||v('fAddr'))?mapsUrl():null,lat:geo?geo.lat:null,lng:geo?geo.lng:null,dia:sel.d,hora:sel.t,itens,subtotal:sub,taxa:tx,total:Math.round((sub+(tx||0))*100)/100,obs:v('fNote')||null,pagamento:pay?{forma:pay,troco:pay==='dinheiro'?troco():null}:null,status:'novo'};
  body.criado_em=new Date().toISOString();const f={};for(const k in body)if(body[k]!==undefined)f[k]=toFS(body[k]);
  fetch(FS()+'pedidos?key='+encodeURIComponent(FB.apiKey),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:f}),keepalive:true}).catch(()=>{});
 }

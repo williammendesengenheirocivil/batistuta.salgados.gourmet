@@ -26,14 +26,14 @@ O painel fica em `https://SEU-SITE/painel.html`. Ele não aparece em nenhum link
    - Na mesma aba, ative também **E-mail/senha** se alguém da equipe não tiver Gmail. Para essas pessoas, crie o login em **Usuários > Adicionar usuário**.
    - Aba **Configurações > Domínios autorizados > Adicionar domínio**: coloque o endereço do site, sem `https://` (ex.: `batistuta-site.vercel.app` e, se tiver, `batistutasalgados.com.br`). Sem isso, o botão do Google não funciona.
 5. **Equipe**: não precisa fazer nada no console.
-   - **taniamarcia.mendes15@gmail.com** já é **administradora fixa** (está escrito no `firestore.rules` e no `painel.html`). Ela entra com o Google e vê a tela **Equipe** no menu.
-   - Pela tela **Equipe**, ela cadastra o Gmail de cada atendente (função *Atendente*) ou de outro administrador. Quem não estiver na lista vê o aviso "não está cadastrado na equipe" e não acessa nada.
+   - **taniamarcia.mendes15@gmail.com** e **williammendes.engenheirocivil@gmail.com** já são **administradores fixos** (está escrito no `firestore.rules` e no `painel.html`). Eles entram com o Google e veem a tela **Equipe** no menu.
+   - Pela tela **Equipe**, eles cadastram o Gmail de cada atendente (função *Atendente*) ou de outro administrador. Quem não estiver na lista vê o aviso "não está cadastrado na equipe" e não acessa nada.
    - Atendente: vê pedidos e edita o cardápio. Administrador: tudo isso e também inclui/remove pessoas.
-   - Para trocar o administrador fixo, altere o e-mail nos dois arquivos (`firestore.rules`, lista `in [...]`, e `painel.html`, `const ADMINS`) e publique as regras de novo.
+   - Para trocar os administradores fixos, altere o e-mail nos dois arquivos (`firestore.rules`, lista `in [...]`, e `painel.html`, `const ADMINS`) e publique as regras de novo.
 6. **Copiar os dados do projeto para o `config.js`**
    - Clique na engrenagem > **Configurações do projeto** > em "Seus apps", clique no ícone **</>** (Web), dê o nome `site` e registre (não precisa marcar Hosting).
    - Na tela "Adicionar o SDK do Firebase", escolha **Config** e copie `apiKey`, `authDomain` e `projectId` para o `config.js`.
-7. **Subir os arquivos** no GitHub (Add file → Upload files → Commit changes): `index.html`, `painel.html`, `config.js`, `dados.js`.
+7. **Subir os arquivos** no GitHub (Add file → Upload files → Commit changes): `index.html`, `painel.html`, `config.js`, `dados.js`, `sw.js`, `manifest.webmanifest`, `painel.webmanifest`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`.
 8. **Primeiro acesso**
    - Abra `painel.html` e toque em **Entrar com Google**, escolhendo um Gmail cadastrado no passo 5.
    - Vá em **Cardápio e taxas** e clique em **Salvar alterações** uma vez, para gravar o cardápio no banco.
@@ -48,6 +48,18 @@ O painel fica em `https://SEU-SITE/painel.html`. Ele não aparece em nenhum link
 - **Esgotado**: em "Cardápio e taxas", toque em "Disponível" para virar "Esgotado". O sabor some do site.
 - O pedido continua indo também pelo WhatsApp, como hoje.
 - **Nova atendente com Gmail**: a administradora abre **Equipe**, digita o Gmail e o nome e toca em **Dar acesso**. **Para tirar o acesso**, toca em **Remover** duas vezes.
+
+## App no celular
+
+O site e o painel podem ser instalados como aplicativo, sem passar pela Play Store ou App Store.
+- **Android (Chrome):** abra o site ou `.../painel.html` e toque em **📲 Instalar** (ou menu ⋮ > **Instalar app**).
+- **iPhone (Safari):** botão **Compartilhar** (quadrado com seta ↑) > **Adicionar à Tela de Início**.
+- O app do painel se chama **Painel**; o dos clientes, **Batistuta**. Eles se atualizam sozinhos quando os arquivos mudam no GitHub.
+- No painel, deixe marcado **Manter tela acesa** no celular da loja: assim o aviso sonoro de pedido novo toca mesmo sem mexer no aparelho (o app precisa ficar aberto).
+
+## Forma de pagamento
+
+No último passo do pedido o cliente escolhe **Pix, Dinheiro, Cartão de crédito ou Cartão de débito** (no dinheiro, informa o troco). A escolha aparece na mensagem do WhatsApp, no cartão do pedido, no detalhe e na comanda. No Pix, o site avisa que a chave será enviada pelo WhatsApp ao confirmar.
 
 ## Cuidados
 
