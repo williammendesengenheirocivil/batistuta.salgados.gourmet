@@ -61,6 +61,29 @@ O site e o painel podem ser instalados como aplicativo, sem passar pela Play Sto
 
 No último passo do pedido o cliente escolhe **Pix, Dinheiro, Cartão de crédito ou Cartão de débito** (no dinheiro, informa o troco). A escolha aparece na mensagem do WhatsApp, no cartão do pedido, no detalhe e na comanda. No Pix, o site avisa que a chave será enviada pelo WhatsApp ao confirmar.
 
+## Conferência do valor do pedido
+
+O preço é calculado no celular do cliente. Por isso o painel refaz a conta pelo cardápio salvo em todo pedido **Novo** ou **Confirmado**.
+- Se algo não bate (preço de um item, sabores do combo, taxa fora das faixas, subtotal ou total), o cartão mostra **⚠ Conferir valor**.
+- No detalhe aparece o que está diferente e quanto o pedido daria pelo cardápio.
+- A comanda sai com a linha **\*\*\* CONFERIR VALOR COM A LOJA \*\*\***, para o entregador não cobrar errado.
+- Se você mudar um preço no painel, os pedidos feitos antes da mudança também aparecem com o aviso, porque a conta é feita pelo cardápio de agora.
+
+## Proteção contra pedidos falsos
+
+São duas camadas.
+
+**1. Regras do banco (`firestore.rules`)**: o pedido só é gravado se cada campo estiver no formato do site (código, dia, horário, telefone, limites de tamanho e de valor, situação "novo", sem histórico). Basta publicar o arquivo de novo em **Firestore Database > Regras > Publicar**. Um pedido acima de R$ 10.000 é recusado pelo banco (continua indo pelo WhatsApp).
+
+**2. App Check com reCAPTCHA v3** (opcional, recomendado): o banco passa a atender só o site e o painel verdadeiros, e não programas que tentem gravar pedidos direto. É de graça.
+1. Crie a chave do reCAPTCHA em https://www.google.com/recaptcha/admin/create: tipo **Baseada em pontuação (v3)**, domínio do site sem `https://` (ex.: `batistuta-site.vercel.app`). Guarde a **chave do site** e a **chave secreta**.
+2. No Firebase: **Criação > App Check > Apps** > app da Web **site** > **reCAPTCHA** > cole a **chave secreta** > **Salvar**.
+3. Em **Configurações do projeto > Seus apps**, copie o `appId` para o `config.js` e cole a **chave do site** em `appCheckKey`.
+4. Suba `config.js`, `index.html` e `painel.html` no GitHub. Use o site e o painel normalmente por 2 ou 3 dias.
+5. Em **App Check > APIs > Cloud Firestore**, confira se quase todas as solicitações aparecem como **verificadas**. Só então clique em **Aplicar**.
+   - Se clicar em **Aplicar** antes do passo 4, o site e o painel deixam de gravar e de ler o banco. Para voltar atrás, clique em **Desaplicar**.
+   - Com o App Check ligado, aparece um pequeno selo do reCAPTCHA no canto do site.
+
 ## Cuidados
 
 - O som só toca depois do primeiro clique na página (regra dos navegadores). Deixe o painel aberto numa aba.

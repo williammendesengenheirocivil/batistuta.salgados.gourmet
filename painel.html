@@ -121,6 +121,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .late{color:var(--red);font-weight:800}
 .tag{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;background:#eee}
 .tag.ent{background:#e3f3e8;color:#14532d}.tag.ret{background:#eef0ff;color:#23308a}
+.card .conf{display:inline-block;margin-top:6px;font-size:12px;font-weight:800;color:#fff;background:var(--red);padding:2px 8px;border-radius:999px}
+.confbox{border:2px solid var(--red);border-radius:10px;padding:10px 12px;margin:10px 0;background:#fff5f5}
+.confbox b{color:var(--red)}.confbox ul{margin:6px 0 6px 18px;padding:0}.confbox li{margin:2px 0}
 .empty{color:var(--mut);font-size:13px;padding:10px 4px}
 </style>
   <section id="tPedidos">
@@ -243,6 +246,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <script src="https://cdn.jsdelivr.net/npm/firebase@13.3.0/firebase-app-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@13.3.0/firebase-auth-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@13.3.0/firebase-firestore-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@13.3.0/firebase-app-check-compat.js"></script>
 <script>
 {
 const CFG=window.BATISTUTA_CONFIG||{}, PADRAO=window.BATISTUTA_PADRAO;
@@ -277,6 +281,7 @@ function seed(){
   {id:3,codigo:'B-DEMO-A4C',criado_em:iso(90),status:'confirmado',cliente:'Lúcia Ferreira',telefone:'(14) 97777-1111',modo:'entrega',endereco:'Rua Ernesto Javurek, 300',dia:h,hora:'15:00',itens:[c('Combo 100 fritos',1,140.99,100,true,[{nome:'Coxinha de frango',qtd:50},{nome:'Bolinha de queijo',qtd:30},{nome:'Kibe',qtd:20}])],subtotal:140.99,taxa:8,total:148.99,historico:[]},
   {id:4,codigo:'B-DEMO-R2D',criado_em:iso(180),status:'producao',cliente:'Família Souza',telefone:'(14) 96666-2222',modo:'entrega',endereco:'Rua 7, 120 - Maracá II',dia:h,hora:'14:00',itens:[c('Combo 80 assados',1,129.99,80,false,[{nome:'Empada de frango',qtd:40},{nome:'Esfirra de carne',qtd:40}]),c('Combo 50 fritos',1,73.99,50,true,[{nome:'Coxinha de carne',qtd:50}])],subtotal:203.98,taxa:15,total:218.98,historico:[]},
   {id:5,codigo:'B-DEMO-M5V',criado_em:iso(240),status:'saiu',cliente:'Regina Alves',telefone:'(14) 95555-3333',modo:'retirada',dia:h,hora:'13:00',itens:[c('Combo 60 fritos',1,87.99,60,true,[{nome:'Risole de milho',qtd:30},{nome:'Kibe',qtd:30}])],subtotal:87.99,taxa:0,total:87.99,historico:[]},
+  {id:7,codigo:'B-DEMO-X9Z',criado_em:iso(2),status:'novo',cliente:'Pedido com valor alterado (exemplo)',telefone:'(14) 93333-5555',modo:'retirada',dia:h,hora:'18:00',itens:[c('Combo 100 fritos',1,14.99,100,true,[{nome:'Coxinha de frango',qtd:100}])],subtotal:14.99,taxa:0,total:14.99,pagamento:{forma:'pix',troco:null},historico:[]},
   {id:6,codigo:'B-DEMO-Q1E',criado_em:iso(300),status:'entregue',cliente:'Antônio',telefone:'(14) 94444-4444',modo:'entrega',endereco:'Av. das Indústrias, 50',dia:h,hora:'11:00',itens:[{tipo:'avulso',nome:'Coxinha de frango',qtd:30,preco:1.6,total:48,frito:true,unidades:1}],subtotal:48,taxa:8,total:56,historico:[]}
  ];
 }
@@ -287,7 +292,9 @@ const faixasOut=c=>{const o=JSON.parse(JSON.stringify(c));if(o.taxas&&Array.isAr
 const store={
  async init(){
   if(!DB){user={email:'demonstração'};return}
-  firebase.initializeApp({apiKey:FBC.apiKey,authDomain:FBC.authDomain||FBC.projectId+'.firebaseapp.com',projectId:FBC.projectId});
+  firebase.initializeApp({apiKey:FBC.apiKey,authDomain:FBC.authDomain||FBC.projectId+'.firebaseapp.com',projectId:FBC.projectId,...(FBC.appId?{appId:FBC.appId}:{})});
+  // App Check: com ele ligado e "aplicado" no console, o banco só atende o site e o painel verdadeiros
+  if(FBC.appCheckKey&&FBC.appId&&firebase.appCheck){try{firebase.appCheck().activate(FBC.appCheckKey,true)}catch(e){}}
   fauth=firebase.auth();fdb=firebase.firestore();
   await fauth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});
   try{const r=await fauth.getRedirectResult();if(r&&r.user)user=r.user}catch(e){redirErr=e}
@@ -371,7 +378,7 @@ function cardHTML(p){
   <div class="r1"><b>${esc(p.codigo)}</b><span class="${atrasado(p)?'late':''}">${esc(fmtDia(p.dia))} ${esc(p.hora)}</span></div>
   <div class="nm">${esc(p.cliente)}</div>
   <div class="sm"><span class="tag ${p.modo==='entrega'?'ent':'ret'}">${p.modo==='entrega'?'Entrega':'Retirada'}</span> ${p.modo==='entrega'?esc((p.endereco||'').slice(0,34)):''}</div>
-  <div class="it">${esc(resumo(p))}</div>${p.pagamento&&PAGTO[p.pagamento.forma]?`<div class="sm">💳 ${esc(PAGTO[p.pagamento.forma])}</div>`:''}
+  <div class="it">${esc(resumo(p))}</div>${p.pagamento&&PAGTO[p.pagamento.forma]?`<div class="sm">💳 ${esc(PAGTO[p.pagamento.forma])}</div>`:''}${conferir(p)?'<div><span class="conf">⚠ Conferir valor</span></div>':''}
   <div class="tt"><span>${brl(p.total)}${p.modo==='entrega'&&p.taxa==null?' <span class="sm">+ taxa</span>':''}</span>${nx?`<span class="nx">${esc(nx[1])} ›</span>`:''}</div>
  </button>`;
 }
@@ -396,6 +403,45 @@ function render(){
 document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filtro=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
 $('busca').oninput=render;$('verCanc').onchange=render;
 
+// ---------- conferência do valor: compara o pedido com o cardápio atual
+// O site calcula o preço no celular do cliente; aqui o painel refaz a conta
+// pelo cardápio salvo e avisa se algo não bate (pedido alterado ou falso).
+const CONF_ST=['novo','confirmado'];
+let precoRef=null,precoDe=null;
+function precosCardapio(){
+ if(precoDe===cardapio&&precoRef)return precoRef;
+ const c=cardapio||PADRAO,n2=(x,d)=>{const n=+x;return Number.isFinite(n)&&n>=0?n:d};
+ const U={frito:n2(c.unidadeBandeja&&c.unidadeBandeja.frito,1.6),assado:n2(c.unidadeBandeja&&c.unidadeBandeja.assado,1.8)};
+ const av={},bd={},cb={};
+ (Array.isArray(c.avulsos)?c.avulsos:PADRAO.avulsos).forEach(u=>{av['#'+u.id]=av[u.n]=n2(u.p,0)});
+ (Array.isArray(c.bandejas)?c.bandejas:PADRAO.bandejas).forEach(f=>{const u=Math.max(1,Math.round(n2(f.u,1))),t=f.t==='assado'?'assado':'frito',v=Math.round(u*U[t]*100)/100;bd['#'+f.id]=v;bd[`Bandeja de ${f.n} (${u} un.)`]=v});
+ for(const t of ['frito','assado'])for(const z of [25,50,60,80,100]){const v=n2(c.combos&&c.combos[t]&&c.combos[t][z],PADRAO.combos[t][z]);cb['#'+t+'-'+z]=cb[`Combo ${z} ${t==='frito'?'fritos':'assados'}`]=v}
+ const tx=c.taxas||{},taxas=new Set((Array.isArray(tx.faixas)?tx.faixas:PADRAO.taxas.faixas).map(x=>Array.isArray(x)?+x[1]:+(x&&x.taxa)).filter(Number.isFinite).map(v=>Math.round(v*100)));
+ taxas.add(Math.round(n2(tx.zona&&tx.zona.val,PADRAO.taxas.zona.val)*100));
+ precoDe=cardapio;precoRef={av,bd,cb,taxas};return precoRef;
+}
+function conferir(p){
+ if(!CONF_ST.includes(p.status))return null;
+ const P=precosCardapio(),prob=[],cent=v=>Math.round((+v||0)*100);
+ let soma=0,esperado=0;
+ (p.itens||[]).forEach(i=>{
+  const q=+i.qtd,nome=String(i.nome||'item'),tab=i.tipo==='combo'?P.cb:i.tipo==='bandeja'?P.bd:P.av;
+  const ref=i.id!=null&&tab['#'+i.id]!=null?tab['#'+i.id]:tab[nome];
+  if(!Number.isInteger(q)||q<1)prob.push(`${nome}: quantidade inválida`);
+  if(ref==null){prob.push(`${nome}: não está no cardápio atual`);esperado+=+i.total||0}
+  else{if(cent(i.preco)!==cent(ref))prob.push(`${nome}: veio a ${brl(i.preco)}, no cardápio é ${brl(ref)}`);esperado+=(q>0?q:0)*ref}
+  if(Math.abs(cent(i.total)-Math.round(q*(+i.preco||0)*100))>1)prob.push(`${nome}: a conta da linha não fecha`);
+  if(i.tipo==='combo'&&Array.isArray(i.sabores)&&+i.unidades>0){const sab=i.sabores.reduce((a,x)=>a+(+x.qtd||0),0);if(sab!==+i.unidades)prob.push(`${nome}: os sabores somam ${sab}, o combo tem ${+i.unidades}`)}
+  soma+=+i.total||0;
+ });
+ if(!(p.itens||[]).length)prob.push('Pedido sem itens');
+ if(Math.abs(cent(p.subtotal)-cent(soma))>1)prob.push('O subtotal não bate com a soma dos itens');
+ if(p.modo==='entrega'&&p.taxa!=null&&!P.taxas.has(cent(p.taxa)))prob.push(`Taxa de entrega de ${brl(p.taxa)} não está nas faixas do cardápio`);
+ if(p.modo!=='entrega'&&+p.taxa>0)prob.push('Retirada na loja com taxa de entrega');
+ if(Math.abs(cent(p.total)-cent((+p.subtotal||0)+(+p.taxa||0)))>1)prob.push('O total não bate com subtotal + taxa');
+ return prob.length?{prob,esperado:Math.round((esperado+(+p.taxa||0))*100)/100}:null;
+}
+
 // ---------- detalhe do pedido
 let openId=null;
 const PAGTO={pix:'Pix',dinheiro:'Dinheiro',credito:'Cartão de crédito',debito:'Cartão de débito'};
@@ -413,6 +459,7 @@ function detalhe(id,refresh){
   <h3>Cliente</h3><div><b>${esc(p.cliente)}</b>${p.telefone?' · '+esc(p.telefone):''}</div>
   <h3>${p.modo==='entrega'?'Entrega':'Retirada na loja'}</h3><div class="${atrasado(p)?'late':''}">${esc(fmtDia(p.dia))} às ${esc(p.hora)}</div>
   ${p.modo==='entrega'?`<div>${esc(p.endereco||'')}${p.mapa_url&&/^https:\/\//.test(p.mapa_url)?` · <a href="${esc(p.mapa_url)}" target="_blank" rel="noopener">ver no mapa</a>`:''}</div>`:''}
+  ${(()=>{const k=conferir(p);return k?`<div class="confbox" role="alert"><b>⚠ O valor deste pedido não bate com o cardápio atual.</b><ul>${k.prob.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>Pelo cardápio, o total seria <b>${brl(k.esperado)}</b>. Confirme com o cliente pelo WhatsApp antes de produzir.</div>`:''})()}
   <h3>Itens</h3>${itens}
   <div class="ln"><span>Subtotal</span><span>${brl(p.subtotal)}</span></div>
   ${p.modo==='entrega'?`<div class="ln"><span>Taxa de entrega</span><span>${p.taxa==null?'a combinar':brl(p.taxa)}</span></div>`:''}
@@ -462,6 +509,7 @@ function imprimir(p){
  L.push(`<div class="row"><span>Subtotal</span><span>${brl(p.subtotal)}</span></div>`);
  if(p.modo==='entrega')L.push(`<div class="row"><span>Entrega</span><span>${p.taxa==null?'a combinar':brl(p.taxa)}</span></div>`);
  if(pagto(p))L.push(`<div>Pagamento: ${esc(pagto(p))}</div>`);
+ if(conferir(p))L.push(`<div class="c b">*** CONFERIR VALOR COM A LOJA ***</div>`);
  L.push(`<div class="row b" style="font-size:15px"><span>TOTAL</span><span>${brl(p.total)}</span></div><div class="c" style="margin-top:6px">Impresso ${new Date().toLocaleString('pt-BR')}</div>`);
  $('print').innerHTML=L.join('');
  try{window.print()}catch(e){toast('A impressão não está disponível aqui.')}

@@ -349,9 +349,9 @@ input.f,textarea.f{width:100%;font:18px Archivo,sans-serif;padding:14px 16px;bor
    <!-- passo 4 -->
    <div data-v="data" hidden>
     <h3>Seus dados</h3>
-    <label for="fName">Seu nome</label><input class="f" id="fName" autocomplete="name">
-    <label for="fTel">Seu WhatsApp com DDD</label><input class="f" id="fTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(14) 99999-9999">
-    <div id="addrBox"><label for="fAddr">Endereço de entrega</label><input class="f" id="fAddr" autocomplete="street-address" placeholder="Rua e número, bairro">
+    <label for="fName">Seu nome</label><input class="f" id="fName" autocomplete="name" maxlength="80">
+    <label for="fTel">Seu WhatsApp com DDD</label><input class="f" id="fTel" type="tel" maxlength="25" inputmode="tel" autocomplete="tel" placeholder="(14) 99999-9999">
+    <div id="addrBox"><label for="fAddr">Endereço de entrega</label><input class="f" id="fAddr" autocomplete="street-address" maxlength="200" placeholder="Rua e número, bairro">
      <button class="tl" id="geo" type="button" style="margin-top:10px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>Usar minha localização atual</button>
      <div class="geomsg" id="geoMsg"></div>
      <div class="map" id="mapBox" hidden><iframe id="map" title="Mapa do endereço de entrega" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
@@ -362,7 +362,7 @@ input.f,textarea.f{width:100%;font:18px Archivo,sans-serif;padding:14px 16px;bor
     <div class="mode pay" role="group" aria-labelledby="payLbl"><button type="button" data-pay="pix" aria-pressed="false">Pix</button><button type="button" data-pay="dinheiro" aria-pressed="false">Dinheiro</button><button type="button" data-pay="credito" aria-pressed="false">Cartão de crédito</button><button type="button" data-pay="debito" aria-pressed="false">Cartão de débito</button></div>
     <p class="payhint" id="payHint"></p>
     <div id="trocoBox" hidden><label for="fTroco">Precisa de troco? Para quanto?</label><input class="f" id="fTroco" inputmode="decimal" placeholder="Ex.: 100 (deixe vazio se não precisar)"></div>
-    <label for="fNote">Observação (se quiser)</label><textarea class="f" id="fNote" rows="2"></textarea>
+    <label for="fNote">Observação (se quiser)</label><textarea class="f" id="fNote" rows="2" maxlength="400"></textarea>
     <div class="recap" id="recap"></div>
    </div>
    <!-- confirmação -->
@@ -793,9 +793,25 @@ function fromFS(x){
  if('mapValue' in x){const o={},f=x.mapValue.fields||{};for(const k in f)o[k]=fromFS(f[k]);return o}
  return null;
 }
-function salvarPedido(){
+// App Check (proteção contra pedidos falsos): só liga quando config.js tem appId e appCheckKey.
+// O site pede um comprovante ao reCAPTCHA e o envia junto de cada chamada ao banco.
+let acP=null;
+function appCheckToken(){
+ if(!DB||!FB.appCheckKey||!FB.appId)return Promise.resolve(null);
+ if(!acP)acP=(async()=>{
+  const ld=src=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
+  const V='https://cdn.jsdelivr.net/npm/firebase@13.3.0/';
+  if(!window.firebase)await ld(V+'firebase-app-compat.js');
+  if(!firebase.appCheck)await ld(V+'firebase-app-check-compat.js');
+  const app=firebase.initializeApp({apiKey:FB.apiKey,authDomain:FB.authDomain,projectId:FB.projectId,appId:FB.appId},'site');
+  const ac=firebase.appCheck(app);ac.activate(FB.appCheckKey,true);return ac;
+ })();
+ return acP.then(ac=>ac.getToken()).then(r=>r&&r.token||null).catch(()=>null);
+}
+async function cabecalho(h){const t=await appCheckToken();return t?{...h,'X-Firebase-AppCheck':t}:h}
+async function salvarPedido(){
  if(!DB)return;
- const itens=cart.map(l=>({tipo:l.kind==='c'?'combo':l.kind==='u'?'avulso':'bandeja',nome:lineName(l),qtd:l.qty,preco:linePrice(l),total:Math.round(l.qty*linePrice(l)*100)/100,
+ const itens=cart.map(l=>({tipo:l.kind==='c'?'combo':l.kind==='u'?'avulso':'bandeja',id:l.kind==='c'?`${l.type}-${l.size}`:l.id,nome:lineName(l),qtd:l.qty,preco:linePrice(l),total:Math.round(l.qty*linePrice(l)*100)/100,
   frito:l.kind==='c'?l.type==='frito':(l.kind==='u'?byU[l.id].t==='frito':byF[l.id].t==='frito'),
   unidades:l.kind==='c'?l.size:l.kind==='f'?byF[l.id].u:1,
   sabores:l.kind==='c'?Object.entries(l.mix).map(([id,q])=>({nome:byU[id].n,qtd:q,frito:byU[id].t==='frito'})):undefined}));
@@ -803,12 +819,13 @@ function salvarPedido(){
  const body={codigo:code(),cliente:v('fName'),telefone:v('fTel')||null,modo:mode==='del'?'entrega':'retirada',endereco:mode==='del'?(v('fAddr')||'(localização pelo mapa)'):null,
   mapa_url:mode==='del'&&(geo||v('fAddr'))?mapsUrl():null,lat:geo?geo.lat:null,lng:geo?geo.lng:null,dia:sel.d,hora:sel.t,itens,subtotal:sub,taxa:tx,total:Math.round((sub+(tx||0))*100)/100,obs:v('fNote')||null,pagamento:pay?{forma:pay,troco:pay==='dinheiro'?troco():null}:null,status:'novo'};
  body.criado_em=new Date().toISOString();const f={};for(const k in body)if(body[k]!==undefined)f[k]=toFS(body[k]);
- fetch(FS()+'pedidos?key='+encodeURIComponent(FB.apiKey),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:f}),keepalive:true}).catch(()=>{});
+ const headers=await cabecalho({'Content-Type':'application/json'});
+ fetch(FS()+'pedidos?key='+encodeURIComponent(FB.apiKey),{method:'POST',headers,body:JSON.stringify({fields:f}),keepalive:true}).catch(()=>{});
 }
 async function carregarCardapio(){
  if(!DB)return;
  try{
-  const r=await fetch(FS()+'config/cardapio?key='+encodeURIComponent(FB.apiKey));if(!r.ok)return;
+  const r=await fetch(FS()+'config/cardapio?key='+encodeURIComponent(FB.apiKey),{headers:await cabecalho({})});if(!r.ok)return;
   const j=await r.json();const val=fromFS({mapValue:{fields:j.fields||{}}});if(!val||!Object.keys(val).length)return;
   applyCfg({...PADRAO,...val});renderMenu();
   const antes=cart.length;
